@@ -1,0 +1,26 @@
+{
+  "name": "habitos-ios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "cap:sync": "npm run build && cap sync",
+    "ios:add": "cap add ios",
+    "ios:open": "cap open ios",
+    "ios:configure": "node scripts/configure-ios.mjs",
+    "ios:prepare": "npm run build && npx cap sync ios && npm run ios:configure"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.6.10"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.1"
+  }
+}

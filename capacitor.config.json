@@ -1,0 +1,10 @@
+
+{
+  "appId": "com.vlf0512.habitos",
+  "appName": "Hábitos",
+  "webDir": "dist",
+  "ios": {
+    "scheme": "habitos",
+    "contentInset": "automatic"
+  }
+}

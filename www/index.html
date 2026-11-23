@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Missões · Hábitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#0d0f14">
+<style>
+  :root{
+    --bg:#0d0f14;
+    --bg-2:#12151b;
+    --surface:#181b23;
+    --surface-2:#20242e;
+    --border:rgba(255,255,255,0.07);
+    --text:#eef0f4;
+    --text-dim:#8b93a3;
+    --text-dimmer:#565d6c;
+    --fire:#a855f7;
+    --fire-soft:rgba(168,85,247,0.15);
+    --water:#7c3aed;
+    --water-soft:rgba(124,58,237,0.15);
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:10px;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation;}
+  html,body{margin:0; padding:0; overscroll-behavior-y:none;}
+  body{
+    background:
+      radial-gradient(140% 100% at 50% -10%, #1b1826 0%, var(--bg) 55%);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  ::selection{background:var(--fire-soft);}
+
+  .wrap{max-width:480px; margin:0 auto; padding:calc(20px + env(safe-area-inset-top)) 18px 0;}
+
+  /* ---------- Header ---------- */
+  .top-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:.08em;
+    color:var(--text-dimmer);
+    text-transform:uppercase;
+  }
+  .day-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:52px;
+    line-height:.95;
+    letter-spacing:.02em;
+    margin:2px 0 14px;
+    background:linear-gradient(180deg, #ffffff 0%, #c9cfda 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .day-tabs{
+    display:flex; gap:6px;
+    overflow-x:auto;
+    padding-bottom:4px;
+    margin-bottom:18px;
+    scrollbar-width:none;
+  }
+  .day-tabs::-webkit-scrollbar{display:none;}
+  .day-tab{
+    flex:0 0 auto;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; font-weight:500;
+    letter-spacing:.05em;
+    padding:9px 13px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .day-tab.active{
+    background:linear-gradient(135deg, var(--fire), #c084fc);
+    color:#1a0f2e;
+    border-color:transparent;
+    font-weight:700;
+  }
+  .day-tab.today:not(.active){
+    color:var(--fire);
+    border-color:rgba(255,122,69,0.35);
+  }
+
+  /* ---------- Hero: ring + streak ---------- */
+  .hero{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:linear-gradient(160deg, var(--surface) 0%, var(--bg-2) 100%);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:18px;
+    margin-bottom:14px;
+  }
+  .ring-box{position:relative; width:88px; height:88px; flex:0 0 auto;}
+  .ring-box svg{transform:rotate(-90deg);}
+  .ring-bg{fill:none; stroke:var(--surface-2); stroke-width:8;}
+  .ring-fg{fill:none; stroke:url(#ringGrad); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1);}
+  .ring-label{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .ring-frac{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:17px;}
+  .ring-sub{font-size:9px; color:var(--text-dimmer); letter-spacing:.05em; text-transform:uppercase; margin-top:1px;}
+
+  .hero-right{flex:1; min-width:0;}
+  .streak{
+    display:flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; font-weight:700;
+    color:var(--fire);
+    margin-bottom:6px;
+  }
+  .quote{
+    font-size:13.5px; line-height:1.45;
+    color:var(--text-dim);
+    font-style:italic;
+    border-left:2px solid var(--fire);
+    padding-left:10px;
+  }
+
+  /* ---------- Sections ---------- */
+  .section{margin-top:26px;}
+  .eyebrow{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; font-weight:700;
+    letter-spacing:.12em;
+    color:var(--text-dimmer);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .eyebrow .stat{color:var(--text-dim); font-weight:500; letter-spacing:.02em;}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+  .eyebrow .ic{margin-right:6px; opacity:.9;}
+
+  /* ---------- Missions ---------- */
+  .mission{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 16px;
+    border-bottom:1px solid var(--border);
+    transition:background .15s ease;
+  }
+  .mission:last-child{border-bottom:none;}
+  .mission:active{background:var(--surface-2);}
+  .checkbox{
+    width:24px; height:24px; border-radius:50%;
+    border:2px solid var(--text-dimmer);
+    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .2s cubic-bezier(.4,0,.2,1);
+    cursor:pointer;
+  }
+  .checkbox svg{width:13px; height:13px; opacity:0; transform:scale(.5); transition:all .2s ease;}
+  .mission.done .checkbox{background:linear-gradient(135deg, var(--fire), #c084fc); border-color:transparent;}
+  .mission.done .checkbox svg{opacity:1; transform:scale(1);}
+  .mission-text{flex:1; font-size:14.5px; font-weight:500; cursor:pointer; transition:color .2s ease;}
+  .mission.done .mission-text{color:var(--text-dimmer); text-decoration:line-through;}
+  .mission-del{
+    color:var(--text-dimmer); font-size:18px; line-height:1; padding:4px 6px; cursor:pointer; opacity:.6;
+  }
+  .mission-del:active{opacity:1; color:var(--fire);}
+
+  .add-row{
+    display:flex; gap:8px;
+    padding:12px 14px;
+  }
+  .add-row input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border);
+    color:var(--text); border-radius:var(--radius-sm);
+    padding:11px 12px; font-size:14px; font-family:'Inter',sans-serif;
+    min-width:0;
+  }
+  .add-row input:focus{outline:none; border-color:var(--fire);}
+  .add-row button{
+    background:var(--surface-2); color:var(--text-dim);
+    border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:0 16px; font-size:14px; font-weight:600; cursor:pointer;
+  }
+  .empty-hint{padding:22px 16px; text-align:center; color:var(--text-dimmer); font-size:13px;}
+
+  /* ---------- Water ---------- */
+  .water-card{padding:18px 16px;}
+  .water-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .water-count{font-family:'JetBrains Mono', monospace; font-size:28px; font-weight:700;}
+  .water-count span{font-size:15px; color:var(--text-dimmer); font-weight:500;}
+  .water-liters{font-size:12.5px; color:var(--water); font-weight:600; margin-top:2px;}
+  .drops{display:flex; gap:7px; margin-bottom:16px;}
+  .drop{
+    flex:1; height:34px; border-radius:8px;
+    background:var(--surface-2); border:1px solid var(--border);
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+  }
+  .drop.filled{background:linear-gradient(180deg, var(--water), #4c1d95); border-color:transparent;}
+  .water-btns{display:flex; gap:10px;}
+  .wbtn{
+    flex:1; padding:13px; border-radius:var(--radius-sm); border:none;
+    font-family:'Inter', sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+    transition:transform .1s ease;
+  }
+  .wbtn:active{transform:scale(.96);}
+  .wbtn.plus{background:linear-gradient(135deg, var(--water), #4c1d95); color:#f5f0ff;}
+  .wbtn.minus{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border); flex:0 0 56px;}
+
+  /* ---------- Running ---------- */
+  .run-form{display:flex; gap:8px; padding:16px; border-bottom:1px solid var(--border);}
+  .run-form input{
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    border-radius:var(--radius-sm); padding:11px 10px; font-size:14px; font-family:'JetBrains Mono', monospace;
+    width:0; flex:1; min-width:0;
+  }
+  .run-form input:focus{outline:none; border-color:var(--fire);}
+  .run-form input::placeholder{color:var(--text-dimmer); font-family:'Inter',sans-serif;}
+  .run-form button{
+    flex:0 0 auto; background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    border:none; border-radius:var(--radius-sm); padding:0 16px; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  .run-summary{
+    display:flex; justify-content:space-around; text-align:center;
+    padding:14px 10px; border-bottom:1px solid var(--border);
+  }
+  .run-summary div span{display:block; font-family:'JetBrains Mono', monospace; font-size:19px; font-weight:700;}
+  .run-summary div small{font-size:10.5px; color:var(--text-dimmer); letter-spacing:.06em; text-transform:uppercase;}
+  .run-item{
+    display:flex; align-items:center; gap:10px;
+    padding:12px 16px; border-bottom:1px solid var(--border);
+  }
+  .run-item:last-child{border-bottom:none;}
+  .run-dot{width:7px; height:7px; border-radius:50%; background:var(--fire); flex:0 0 auto;}
+  .run-info{flex:1; font-size:13.5px;}
+  .run-info b{font-family:'JetBrains Mono', monospace; font-weight:700;}
+  .run-date{font-size:11.5px; color:var(--text-dimmer); font-family:'JetBrains Mono', monospace;}
+  .run-del{color:var(--text-dimmer); font-size:17px; padding:4px 6px; opacity:.6; cursor:pointer;}
+  .run-del:active{opacity:1; color:var(--fire);}
+
+  /* ---------- Treino ---------- */
+  .exercise-card{
+    margin:10px 14px; padding:13px 14px;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md);
+  }
+  .exercise-card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:11px;}
+  .exercise-name{font-size:14.5px; font-weight:700;}
+  .exercise-card.done .exercise-name{color:var(--text-dim);}
+  .exercise-meta{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dimmer); margin-top:2px;}
+  .exercise-trash{color:var(--text-dimmer); font-size:16px; padding:3px 5px; opacity:.7; cursor:pointer; flex:0 0 auto;}
+  .exercise-trash:active{opacity:1; color:#f87171;}
+  .set-row{display:flex; align-items:center; gap:9px; padding:5px 0;}
+  .set-label{width:56px; flex:0 0 auto; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.04em;}
+  .set-weight{
+    flex:1; min-width:0;
+    background:var(--surface); border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:8px 9px; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+  }
+  .set-weight:focus{outline:none; border-color:var(--fire);}
+  .set-check{
+    width:28px; height:28px; flex:0 0 auto; border-radius:8px;
+    border:2px solid var(--text-dimmer);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:all .2s cubic-bezier(.4,0,.2,1);
+  }
+  .set-check svg{width:12px; height:12px; opacity:0; transform:scale(.5); transition:all .2s ease;}
+  .set-check.done{background:linear-gradient(135deg, var(--fire), #c084fc); border-color:transparent;}
+  .set-check.done svg{opacity:1; transform:scale(1);}
+  .exercise-progress{height:4px; border-radius:2px; background:var(--surface); overflow:hidden; margin-top:10px;}
+  .exercise-progress-fill{height:100%; background:linear-gradient(90deg, var(--fire), #c084fc); transition:width .3s ease;}
+
+  .confirm-overlay{
+    position:fixed; inset:0; background:rgba(6,5,10,0.7); backdrop-filter:blur(2px);
+    display:flex; align-items:center; justify-content:center; z-index:200; padding:28px;
+  }
+  .confirm-box{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; max-width:320px; width:100%;}
+  .confirm-box p{font-size:14px; color:var(--text); margin:0 0 16px; line-height:1.4;}
+  .confirm-actions{display:flex; gap:10px;}
+  .confirm-btn{flex:1; padding:11px; border-radius:var(--radius-sm); border:none; font-weight:700; font-size:13.5px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .confirm-btn.cancel{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border);}
+  .confirm-btn.danger{background:#dc2626; color:#fff;}
+
+  .add-exercise{padding:12px 14px; display:flex; flex-direction:column; gap:8px;}
+  .add-exercise .row1{display:flex; gap:8px;}
+  .add-exercise input{
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    border-radius:var(--radius-sm); padding:10px 11px; font-size:13.5px; font-family:'Inter',sans-serif;
+    min-width:0;
+  }
+  .add-exercise input:focus{outline:none; border-color:var(--fire);}
+  .add-exercise .name-input{flex:1;}
+  .add-exercise .num-input{width:56px; font-family:'JetBrains Mono', monospace; text-align:center;}
+  .add-exercise button{
+    background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    border:none; border-radius:var(--radius-sm); padding:10px; font-weight:700; font-size:13.5px; cursor:pointer;
+  }
+  .workout-tabs{display:flex; gap:8px; padding:14px 16px 2px;}
+  .workout-tab{
+    flex:1; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700;
+    padding:10px 0; border-radius:var(--radius-sm);
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim);
+    cursor:pointer; transition:all .2s ease;
+  }
+  .workout-tab.active{
+    background:linear-gradient(135deg, var(--fire), #c084fc);
+    color:#1f0a33; border-color:transparent;
+  }
+
+  @media (min-width:480px){
+    .wrap{padding-top:32px;}
+  }
+
+  /* ---------- Auth ---------- */
+  #authScreen{
+    position:fixed; inset:0; z-index:300;
+    background:radial-gradient(140% 100% at 50% -10%, #1b1826 0%, var(--bg) 55%);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  .auth-box{max-width:340px; width:100%; text-align:center;}
+  .auth-title{
+    font-family:'Bebas Neue', sans-serif; font-size:42px; letter-spacing:.02em;
+    background:linear-gradient(180deg, #ffffff 0%, #c9cfda 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:6px;
+  }
+  .auth-sub{font-size:13px; color:var(--text-dim); margin-bottom:24px; line-height:1.5;}
+  .auth-box input{
+    width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    border-radius:var(--radius-sm); padding:13px 14px; font-size:14.5px; font-family:'Inter',sans-serif;
+    margin-bottom:10px; text-align:center;
+  }
+  .auth-box input:focus{outline:none; border-color:var(--fire);}
+  .auth-box button{
+    width:100%; background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    border:none; border-radius:var(--radius-sm); padding:13px; font-weight:700; font-size:14.5px; cursor:pointer;
+  }
+  .auth-box button:disabled{opacity:.6;}
+  .pw-wrap{position:relative; margin-bottom:10px;}
+  .pw-wrap input{margin-bottom:0; padding-right:84px;}
+  .pw-toggle{position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:600; color:var(--fire); cursor:pointer; user-select:none;}
+  .oauth-btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--surface-2); color:var(--text); border:1px solid var(--border);
+    border-radius:var(--radius-sm); padding:12px; font-weight:600; font-size:14px;
+    cursor:pointer; margin-bottom:10px; font-family:'Inter',sans-serif;
+  }
+  .oauth-btn:active{background:#2a2440;}
+  .oauth-btn svg{flex:0 0 auto;}
+  .auth-divider{
+    display:flex; align-items:center; gap:10px; margin:16px 0;
+    font-size:11.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.05em;
+  }
+  .auth-divider::before, .auth-divider::after{content:''; flex:1; height:1px; background:var(--border);}
+  .auth-msg{margin-top:14px; font-size:12.5px; color:var(--text-dim); min-height:16px;}
+  .auth-toggle{margin-top:6px; font-size:12.5px; color:var(--text-dim); cursor:pointer; text-decoration:underline; text-decoration-color:var(--text-dimmer);}
+  .user-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dimmer);
+    margin-bottom:10px;
+  }
+  .user-bar .logout{color:var(--fire); cursor:pointer; text-decoration:underline;}
+
+  .profile-card{
+    display:flex; gap:14px; align-items:center;
+    background:linear-gradient(160deg, var(--surface) 0%, var(--bg-2) 100%);
+    border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:15px 16px; margin-bottom:16px;
+  }
+  .profile-avatar{
+    width:54px; height:54px; border-radius:50%; flex:0 0 auto;
+    background:var(--surface-2); background-size:cover; background-position:center;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue', sans-serif; font-size:21px; color:var(--text-dim);
+    cursor:pointer; border:2px solid var(--fire);
+  }
+  .profile-info{flex:1; min-width:0;}
+  .profile-name{font-size:15px; font-weight:700; cursor:pointer;}
+  .profile-rank{font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700; margin-top:3px; letter-spacing:.03em;}
+  .profile-bar{height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; margin-top:8px;}
+  .profile-bar-fill{height:100%; border-radius:3px; transition:width .4s ease;}
+  .profile-next{font-size:10.5px; color:var(--text-dimmer); margin-top:4px;}
+  .vhide{display:none !important;}
+  .home-greet{text-align:center; padding:38px 0 28px;}
+  .home-greet small{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; color:var(--text-dimmer); text-transform:uppercase; margin-bottom:6px;}
+  .home-greet h1{font-family:'Bebas Neue',sans-serif; font-size:52px; line-height:1; margin:0; letter-spacing:.02em; background:linear-gradient(180deg,#fff,#c9cfda); -webkit-background-clip:text; background-clip:text; color:transparent; word-break:break-word;}
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;}
+  .menu-item{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 14px; cursor:pointer; transition:transform .1s, border-color .2s;}
+  .menu-item:active{transform:scale(.97); border-color:var(--fire);}
+  .menu-ic{width:30px; height:30px; border-radius:9px; background:var(--fire-soft); color:var(--fire); display:flex; align-items:center; justify-content:center; font-size:15px; margin-bottom:10px;}
+  .menu-item b{display:block; font-family:'Bebas Neue',sans-serif; font-size:22px; font-weight:400; letter-spacing:.04em;}
+  .menu-item span{font-size:11.5px; color:var(--text-dimmer);}
+  .back-bar{display:inline-flex; align-items:center; gap:4px; color:var(--fire); font-family:'JetBrains Mono',monospace; font-size:12px; cursor:pointer; margin-bottom:10px; padding:4px 0;}
+  .fld{width:100%; min-width:0; background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-sm); padding:11px 12px; font-size:14px; font-family:'Inter',sans-serif;}
+  .fld:focus{outline:none; border-color:var(--fire);}
+  .btn-main{width:100%; background:linear-gradient(135deg,var(--fire),#c084fc); color:#1f0a33; border:none; border-radius:var(--radius-sm); padding:12px; font-weight:700; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .btn-main:disabled{opacity:.6;}
+  .btn-ghost{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border);}
+  .form-col{padding:14px; display:flex; flex-direction:column; gap:8px;}
+  .row2{display:flex; gap:8px;}
+  .post{margin-bottom:14px;}
+  .post img{width:100%; display:block; aspect-ratio:4/5; object-fit:cover; background:var(--surface-2);}
+  .post-body{padding:12px 14px;}
+  .post-top{display:flex; align-items:center; justify-content:space-between;}
+  .post-w{font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700;}
+  .post-meta{font-size:11.5px; color:var(--text-dimmer); margin-top:2px;}
+  .fin-sum{display:flex; text-align:center; padding:14px 8px; border-bottom:1px solid var(--border);}
+  .fin-sum div{flex:1; min-width:0;}
+  .fin-sum span{display:block; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px;}
+  .fin-sum small{font-size:10px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.06em;}
+  .in{color:#4ade80;} .out{color:#f87171;}
+  .item-row{display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border);}
+  .item-row:last-child{border-bottom:none;}
+  .item-main{flex:1; min-width:0; font-size:14px;}
+  .item-sub{font-size:11px; color:var(--text-dimmer); font-family:'JetBrains Mono',monospace; margin-top:2px;}
+  .seg{display:flex; gap:8px;}
+  .seg div{flex:1; text-align:center; padding:10px; border-radius:var(--radius-sm); background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim); font-weight:600; font-size:13px; cursor:pointer;}
+  .seg div.on{background:var(--fire-soft); color:var(--fire); border-color:var(--fire);}
+  .note-ta{width:100%; min-height:90px; resize:vertical; background:transparent; border:none; color:var(--text); font-family:'Inter',sans-serif; font-size:14px; line-height:1.5; padding:14px 16px; display:block;}
+  .note-ta:focus{outline:none;}
+  .toast{position:fixed; left:16px; right:16px; top:calc(14px + env(safe-area-inset-top)); z-index:400; background:var(--surface); border:1px solid var(--fire); border-radius:var(--radius-md); padding:14px 16px; font-size:14px; box-shadow:0 8px 30px rgba(0,0,0,.5);}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+
+<div id="authScreen" style="display:none;">
+  <div class="auth-box">
+    <div class="auth-title">HÁBITOS</div>
+    <div class="auth-sub">Entra com seu usuário e senha pra sincronizar hábitos, treinos, evolução, finanças e notas.</div>
+    <button class="oauth-btn" id="googleBtn">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.71v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.61z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.81 5.96-2.19l-2.9-2.26c-.81.54-1.85.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.9v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.95 10.69A5.4 5.4 0 013.68 9c0-.59.1-1.16.27-1.69V4.98H.9A9 9 0 000 9c0 1.45.35 2.82.9 4.02l3.05-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.9 4.98l3.05 2.33C4.66 5.17 6.65 3.58 9 3.58z"/></svg>
+      Continuar com Google
+    </button>
+    <button class="oauth-btn" id="appleBtn" style="display:none;">
+      <svg width="16" height="18" viewBox="0 0 14 17" fill="#fff"><path d="M11.62 9.02c-.02-1.9 1.55-2.81 1.62-2.86-.88-1.29-2.26-1.47-2.75-1.49-1.17-.12-2.29.69-2.88.69-.6 0-1.5-.67-2.48-.65-1.27.02-2.45.75-3.1 1.9-1.34 2.32-.34 5.76.96 7.64.64.93 1.4 1.96 2.4 1.93.96-.04 1.32-.62 2.48-.62 1.16 0 1.48.62 2.5.6 1.03-.02 1.68-.94 2.31-1.87.73-1.07 1.03-2.11 1.04-2.16-.02-.01-1.99-.76-2.1-3.11zM9.68 2.6c.53-.64.88-1.53.78-2.42-.76.03-1.68.5-2.23 1.14-.49.56-.92 1.47-.8 2.34.85.07 1.72-.43 2.25-1.06z"/></svg>
+      Continuar com Apple
+    </button>
+    <div class="auth-divider">ou</div>
+    <input type="text" id="authEmail" placeholder="usuário" autocomplete="username" autocapitalize="none" autocorrect="off">
+    <div class="pw-wrap"><input type="password" id="authPassword" placeholder="senha" autocomplete="current-password"><span class="pw-toggle" id="pwToggle">Mostrar</span></div>
+    <button id="authBtn">Entrar</button>
+    <div class="auth-msg" id="authMsg"></div>
+    <div class="auth-toggle" id="authToggle">Não tem conta? Criar conta</div>
+  </div>
+</div>
+
+<div id="appRoot" style="display:none;">
+
+<svg width="0" height="0">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div class="user-bar" id="userBar" style="display:none;">
+    <span id="userEmail"></span>
+    <span class="logout" id="logoutBtn">sair</span>
+  </div>
+
+  <div class="card profile-card" id="profileCard"></div>
+  <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+
+  <div id="homeView">
+    <div class="home-greet"><small id="greetSmall"></small><h1 id="greetName"></h1></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+  <div class="back-bar vhide" id="backBar">‹ Início</div>
+
+  <div class="top-date" id="topDate">— </div>
+  <div class="day-title" id="dayTitle">SEGUNDA</div>
+
+  <div class="day-tabs" id="dayTabs"></div>
+
+  <div class="hero">
+    <div class="ring-box">
+      <svg width="88" height="88" viewBox="0 0 88 88">
+        <circle class="ring-bg" cx="44" cy="44" r="38"></circle>
+        <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+      </svg>
+      <div class="ring-label">
+        <div class="ring-frac" id="ringFrac">0/0</div>
+        <div class="ring-sub">hoje</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="streak" id="streakBox">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2c1 3-2 4-2 7a4 4 0 108 0c2 2 3 5 3 7a9 9 0 11-18 0c0-4 3-6 5-10 1-2 3-3 4-4z" fill="#a855f7"/></svg>
+        <span id="streakText">0 dias seguidos</span>
+      </div>
+      <div class="quote" id="quoteBox">Carregando...</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow"><span>Missões do dia</span><span class="stat" id="missionStat">0/0 completo</span></div>
+    <div class="card" id="missionCard"></div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow"><span>Água</span></div>
+    <div class="card water-card">
+      <div class="water-top">
+        <div>
+          <div class="water-count"><span id="waterCount">0</span><span>/8 copos</span></div>
+          <div class="water-liters" id="waterLiters">0.0 L hoje</div>
+        </div>
+      </div>
+      <div class="drops" id="dropsRow"></div>
+      <div class="water-btns">
+        <button class="wbtn minus" id="waterMinus">−</button>
+        <button class="wbtn plus" id="waterPlus">+ copo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow"><span>Corrida</span></div>
+    <div class="card">
+      <div class="run-form">
+        <input type="number" step="0.1" min="0" id="runKm" placeholder="Km">
+        <input type="text" id="runPace" placeholder="Pace (5:30)">
+        <button id="runAdd">Salvar</button>
+      </div>
+      <div class="run-summary">
+        <div><span id="weekKm">0.0</span><small>Km na semana</small></div>
+        <div><span id="weekRuns">0</span><small>Corridas</small></div>
+        <div><span id="bestPace">—</span><small>Melhor pace</small></div>
+      </div>
+      <div id="runList"></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="eyebrow"><span>Treino</span><span class="stat" id="trainStat">0/0 feito</span></div>
+    <div class="card" id="trainCard"></div>
+  </div>
+
+  <div class="section" id="evoView">
+    <div class="eyebrow"><span>Evolução</span><span class="stat" id="evoStat"></span></div>
+    <div class="card"><div class="form-col">
+      <div class="row2"><input class="fld" type="number" step="0.1" id="evoW" placeholder="Peso (kg)"><input class="fld" type="date" id="evoD"></div>
+      <input class="fld" type="number" step="0.1" id="evoGoal" placeholder="Meu objetivo (kg)">
+      <input class="fld" type="text" id="evoNote" placeholder="Legenda (opcional)">
+      <input type="file" id="evoPhoto" accept="image/*" style="display:none;">
+      <div class="row2"><button class="btn-main btn-ghost" id="evoPick">+ Foto</button><button class="btn-main" id="evoSave">Publicar</button></div>
+    </div></div>
+    <div id="evoFeed" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="section" id="finView">
+    <div class="eyebrow"><span>Finanças</span><span class="stat" id="finMonth"></span></div>
+    <div class="card">
+      <div class="fin-sum"><div><span class="in" id="finIn">0</span><small>Entradas</small></div><div><span class="out" id="finOut">0</span><small>Saídas</small></div><div><span id="finBal">0</span><small>Saldo</small></div></div>
+      <div class="form-col">
+        <div class="seg" id="finType"><div data-t="in" class="on">Entrada</div><div data-t="out">Saída</div></div>
+        <div class="row2"><input class="fld" type="number" step="0.01" id="finVal" placeholder="Valor (R$)"><input class="fld" type="text" id="finDesc" placeholder="Descrição"></div>
+        <button class="btn-main" id="finAdd">Adicionar</button>
+      </div>
+      <div id="finList"></div>
+    </div>
+  </div>
+
+  <div class="section" id="remView">
+    <div class="eyebrow"><span>Lembretes</span><span class="stat" id="remPerm"></span></div>
+    <div class="card">
+      <div class="form-col">
+        <input class="fld" type="text" id="remText" placeholder="O que lembrar?">
+        <input class="fld" type="datetime-local" id="remAt">
+        <button class="btn-main" id="remAdd">Adicionar lembrete</button>
+        <button class="btn-main btn-ghost" id="remPermBtn">Ativar notificações</button>
+      </div>
+      <div id="remList"></div>
+    </div>
+  </div>
+
+  <div class="section" id="notesView">
+    <div class="eyebrow"><span>Notas</span></div>
+    <button class="btn-main" id="noteAdd" style="margin-bottom:12px;">+ Nova nota</button>
+    <div id="noteList"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function(){
+  // Belt-and-suspenders zoom lock for iOS: the viewport meta + touch-action
+  // handle most cases, but some iOS versions still zoom on fast double-tap
+  // or pinch. Block those explicitly.
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('gesturechange', e => e.preventDefault());
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function(e){
+    const now = Date.now();
+    if(now - lastTouchEnd <= 350){ e.preventDefault(); }
+    lastTouchEnd = now;
+  }, { passive:false });
+})();
+
+(function(){
+  const DAYS = ['dom','seg','ter','qua','qui','sex','sab'];
+  const DAY_LABELS = {seg:'SEG',ter:'TER',qua:'QUA',qui:'QUI',sex:'SEX',sab:'SÁB',dom:'DOM'};
+  const DAY_FULL = {seg:'SEGUNDA',ter:'TERÇA',qua:'QUARTA',qui:'QUINTA',sex:'SEXTA',sab:'SÁBADO',dom:'DOMINGO'};
+  const ORDER = ['seg','ter','qua','qui','sex','sab','dom'];
+
+  // ---- Cloud sync (Supabase) ----
+  const SUPABASE_URL = 'https://jftalwbhacrjvgpwyrdz.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QWuyac7OVi0qXQRXtKjzZQ_Kuv4zM3d';
+  const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    : null;
+  // Expose only the existing public client so the native OAuth callback can finish login.
+  window.habitosSupabase = sb;
+
+  let currentUserId = null;
+
+  function showAuthScreen(msg){
+    document.getElementById('authScreen').style.display = 'flex';
+    document.getElementById('appRoot').style.display = 'none';
+    if(msg) document.getElementById('authMsg').textContent = msg;
+  }
+
+  function showApp(user){
+    if(currentUserId) return;
+    currentUserId = user.id;
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('appRoot').style.display = 'block';
+    document.getElementById('userBar').style.display = 'flex';
+    document.getElementById('userEmail').textContent = user.email || '';
+    if(!profile.nickname){
+      const dn = user.user_metadata && user.user_metadata.display_name;
+      const base = (user.email || '').split('@')[0].replace(/[._-]+/g,' ');
+      profile.nickname = (dn || base).trim().replace(/\b\w/g, c => c.toUpperCase()).slice(0,24);
+    }
+    startApp();
+  }
+
+  async function initAuth(){
+    if(!sb){
+      // no supabase configured — fall back to local-only single-device mode
+      currentUserId = 'local';
+      document.getElementById('appRoot').style.display = 'block';
+      startApp();
+      return;
+    }
+    const { data:{ session } } = await sb.auth.getSession();
+    if(session && session.user){
+      showApp(session.user);
+    }else{
+      showAuthScreen();
+    }
+    sb.auth.onAuthStateChange((event, session)=>{
+      if(event === 'SIGNED_IN' && session && session.user && !currentUserId){
+        showApp(session.user);
+      }
+      if(event === 'SIGNED_OUT'){
+        currentUserId = null;
+        location.reload();
+      }
+    });
+  }
+
+  let authMode = 'signin';
+  function updateAuthUI(){
+    document.getElementById('authBtn').textContent = authMode === 'signin' ? 'Entrar' : 'Criar conta';
+    document.getElementById('authToggle').textContent = authMode === 'signin' ? 'Não tem conta? Criar conta' : 'Já tem conta? Entrar';
+    document.getElementById('authMsg').textContent = '';
+  }
+  document.getElementById('authToggle').onclick = ()=>{
+    authMode = authMode === 'signin' ? 'signup' : 'signin';
+    updateAuthUI();
+  };
+
+  function oauthSignIn(provider){
+    if(!sb) return;
+    const redirectTo = window.HABITOS_NATIVE
+      ? 'habitos://login-callback'
+      : window.location.origin + window.location.pathname;
+    if(window.HABITOS_NATIVE && window.habitosOpenOAuth){
+      window.habitosOpenOAuth(provider, redirectTo, sb);
+    }else{
+      sb.auth.signInWithOAuth({ provider, options:{ redirectTo } });
+    }
+  }
+  document.getElementById('googleBtn').onclick = ()=> oauthSignIn('google');
+  document.getElementById('appleBtn').onclick = ()=> oauthSignIn('apple');
+  document.getElementById('pwToggle').onclick = ()=>{
+    const i = document.getElementById('authPassword'), show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    document.getElementById('pwToggle').textContent = show ? 'Ocultar' : 'Mostrar';
+  };
+
+  document.getElementById('authBtn').onclick = async ()=>{
+    if(!sb) return;
+    const uname = document.getElementById('authEmail').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
+    const email = uname + '@habitos.app';
+    const rawName = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const btn = document.getElementById('authBtn');
+    const msg = document.getElementById('authMsg');
+    if(uname.length < 3){ msg.textContent = 'Usuário com no mínimo 3 caracteres (letras, números, ponto, _ ou -).'; return; }
+    if(!password || password.length < 6){ msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = authMode === 'signin' ? 'Entrando...' : 'Criando...';
+
+    if(authMode === 'signin'){
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false; btn.textContent = originalText;
+      if(error){ msg.textContent = /confirm/i.test(error.message) ? 'Conta criada mas ainda não confirmada. Rode o SQL de confirmação no Supabase e tente de novo.' : /fetch|network/i.test(error.message) ? 'Sem conexão com o servidor. Tenta de novo.' : 'Usuário ou senha incorretos.'; return; }
+      if(data.session) showApp(data.session.user);
+    }else{
+      const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ display_name: rawName } } });
+      btn.disabled = false; btn.textContent = originalText;
+      if(error){ msg.textContent = error.message.includes('already') ? 'Esse usuário já existe. Escolhe outro.' : 'Não foi possível criar a conta: ' + error.message; return; }
+      if(data.session){
+        showApp(data.session.user);
+      }else{
+        msg.textContent = 'Conta criada, mas o Supabase ainda exige confirmação de e-mail. Desligue "Confirm email" em Authentication > Sign In / Providers > Email.';
+        authMode = 'signin';
+        updateAuthUI();
+      }
+    }
+  };
+
+  document.getElementById('logoutBtn').onclick = ()=>{
+    if(sb) sb.auth.signOut();
+  };
+
+  let syncTimer = null;
+  let syncIndicator = null;
+  function flagSyncing(state){
+    if(!syncIndicator){
+      syncIndicator = document.createElement('div');
+      syncIndicator.style.cssText = 'position:fixed;top:10px;right:14px;font-family:JetBrains Mono, monospace;font-size:10px;letter-spacing:.05em;color:#5a6272;z-index:99;transition:opacity .3s ease;opacity:0;';
+      document.body.appendChild(syncIndicator);
+    }
+    if(state === 'saving'){ syncIndicator.textContent = 'salvando...'; syncIndicator.style.opacity='1'; }
+    else if(state === 'saved'){ syncIndicator.textContent = 'salvo na nuvem'; setTimeout(()=>{ syncIndicator.style.opacity='0'; }, 1200); }
+    else if(state === 'error'){ syncIndicator.textContent = 'offline · salvo só no aparelho'; syncIndicator.style.opacity='1'; setTimeout(()=>{ syncIndicator.style.opacity='0'; }, 2500); }
+  }
+
+  function pushToCloud(){
+    if(!sb) return;
+    clearTimeout(syncTimer);
+    flagSyncing('saving');
+    syncTimer = setTimeout(async ()=>{
+      try{
+        const payload = { templates, completions, water, runs, trainTemplates, trainLogs, profile, extra };
+        const { error } = await sb.from('habitos_data').upsert({ id: currentUserId, data:payload, updated_at:new Date().toISOString() });
+        if(error) throw error;
+        flagSyncing('saved');
+      }catch(e){
+        flagSyncing('error');
+      }
+    }, 500);
+  }
+
+  async function pullFromCloud(){
+    if(!sb) return null;
+    try{
+      const { data, error } = await sb.from('habitos_data').select('data').eq('id', currentUserId).single();
+      if(error) throw error;
+      return data ? data.data : null;
+    }catch(e){
+      return null;
+    }
+  }
+
+  const QUOTES = [
+    "Disciplina é escolher entre o que você quer agora e o que você quer mais.",
+    "Cada missão marcada é um tijolo na versão que você tá construindo.",
+    "Não precisa ser perfeito. Precisa ser consistente.",
+    "O corpo aguenta o que a mente decide.",
+    "Hoje é só mais um dia pra provar pra você mesmo que é sério.",
+    "Pequenos hábitos, repetidos, viram identidade.",
+    "Ninguém vê o treino de hoje. Todo mundo vai ver o resultado.",
+    "Você não precisa de motivação, precisa de rotina.",
+    "Constância vence intensidade.",
+    "Feito é melhor que perfeito. Marca a missão e segue o jogo."
+  ];
+
+  function todayISO(d){ d=d||new Date(); const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+  function loadJSON(key, fallback){
+    try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch(e){ return fallback; }
+  }
+  function saveJSON(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+
+  // ---- Data ----
+  const DEFAULT_TEMPLATES = {
+    seg:['Corre','Fazer skincare'],
+    ter:['Estudar','Fazer skincare'],
+    qua:['Corre','Fazer skincare'],
+    qui:['Estudar','Fazer skincare'],
+    sex:['Corre','Fazer skincare'],
+    sab:['Descansar ativo','Fazer skincare'],
+    dom:['Planejar a semana','Fazer skincare']
+  };
+  let templates = loadJSON('habits_templates', DEFAULT_TEMPLATES);
+  let profile = loadJSON('habits_profile', {nickname:'', photo:null});
+  function normExtra(x){ x=x||{}; x.evo=x.evo||{goal:null,posts:[]}; x.evo.posts=x.evo.posts||[]; x.fin=x.fin||[]; x.rem=x.rem||[]; x.notes=x.notes||[]; return x; }
+  let extra = normExtra(loadJSON('habits_extra', {}));
+  let completions = loadJSON('habits_completions', {}); // { "2026-07-27": {"0":true} }
+  let water = loadJSON('habits_water', {}); // { "2026-07-27": count }
+  let runs = loadJSON('habits_runs', []); // [{id,date,km,pace}]
+  let trainTemplates = loadJSON('habits_train_templates', {A:[],B:[],C:[],D:[]}); // { A: [{id,name,sets,reps}], B:[...], C:[...], D:[...] }
+  let trainLogs = loadJSON('habits_train_logs', {}); // { "2026-07-27": { "A": { "<exId>": {done:true, weight:40} } } }
+  let selectedWorkout = loadJSON('habits_selected_workout', 'A');
+
+  function saveAllLocal(){
+    saveJSON('habits_templates', templates);
+    saveJSON('habits_completions', completions);
+    saveJSON('habits_water', water);
+    saveJSON('habits_runs', runs);
+    saveJSON('habits_train_templates', trainTemplates);
+    saveJSON('habits_train_logs', trainLogs);
+    saveJSON('habits_profile', profile);
+    saveJSON('habits_extra', extra);
+  }
+  function persist(){
+    saveAllLocal();
+    pushToCloud();
+  }
+
+  const now = new Date();
+  const realTodayKey = ORDER[(now.getDay()+6)%7]; // map JS Sunday=0 to our seg-first order
+  let selectedDay = realTodayKey;
+
+  // ---- Day tabs ----
+  const dayTabsEl = document.getElementById('dayTabs');
+  function renderTabs(){
+    dayTabsEl.innerHTML = '';
+    ORDER.forEach(d=>{
+      const el = document.createElement('div');
+      el.className = 'day-tab' + (d===selectedDay?' active':'') + (d===realTodayKey?' today':'');
+      el.textContent = DAY_LABELS[d];
+      el.onclick = ()=>{ selectedDay = d; renderAll(); };
+      dayTabsEl.appendChild(el);
+    });
+  }
+
+  // ---- Header ----
+  function renderHeader(){
+    document.getElementById('dayTitle').textContent = DAY_FULL[selectedDay];
+    const opts = {day:'2-digit', month:'long'};
+    document.getElementById('topDate').textContent = now.toLocaleDateString('pt-BR', opts);
+  }
+
+  // ---- Missions (for the currently selected weekday, completion tracked per real date) ----
+  // completions are stored keyed by the actual calendar date matching that weekday occurrence closest to today.
+  function dateKeyForSelectedDay(){
+    // if selected day is today, use today's date. Otherwise use a virtual key per-weekday-template (not date specific)
+    // so toggling missions for other days doesn't require picking a date; we track "this week's" instance.
+    const diff = (ORDER.indexOf(selectedDay) - ORDER.indexOf(realTodayKey));
+    const d = new Date(now);
+    d.setDate(d.getDate() + diff);
+    return todayISO(d);
+  }
+
+  function renderMissions(){
+    const list = templates[selectedDay] || [];
+    const key = dateKeyForSelectedDay();
+    const state = completions[key] || {};
+    const card = document.getElementById('missionCard');
+    card.innerHTML = '';
+
+    if(list.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'empty-hint';
+      empty.textContent = 'Nenhuma missão ainda. Adicione uma abaixo.';
+      card.appendChild(empty);
+    }
+
+    list.forEach((text, idx)=>{
+      const done = !!state[idx];
+      const row = document.createElement('div');
+      row.className = 'mission' + (done?' done':'');
+      row.innerHTML = `
+        <div class="checkbox">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#1a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="mission-text">${text}</div>
+        <div class="mission-del">×</div>
+      `;
+      const toggle = ()=>{
+        if(!completions[key]) completions[key] = {};
+        completions[key][idx] = !completions[key][idx];
+        persist();
+        renderAll();
+      };
+      row.querySelector('.checkbox').onclick = toggle;
+      row.querySelector('.mission-text').onclick = toggle;
+      row.querySelector('.mission-del').onclick = (e)=>{
+        e.stopPropagation();
+        templates[selectedDay].splice(idx,1);
+        persist();
+        renderAll();
+      };
+      card.appendChild(row);
+    });
+
+    const addRow = document.createElement('div');
+    addRow.className = 'add-row';
+    addRow.innerHTML = `<input type="text" placeholder="Nova missão..." id="newMissionInput"><button id="newMissionBtn">+</button>`;
+    card.appendChild(addRow);
+    const input = addRow.querySelector('#newMissionInput');
+    const btn = addRow.querySelector('#newMissionBtn');
+    const addMission = ()=>{
+      const val = input.value.trim();
+      if(!val) return;
+      if(!templates[selectedDay]) templates[selectedDay] = [];
+      templates[selectedDay].push(val);
+      persist();
+      renderAll();
+    };
+    btn.onclick = addMission;
+    input.onkeydown = (e)=>{ if(e.key==='Enter') addMission(); };
+
+    // progress ring + stat
+    const total = list.length;
+    const doneCount = list.reduce((acc,_,i)=> acc + (state[i]?1:0), 0);
+    document.getElementById('missionStat').textContent = `${doneCount}/${total} completo`;
+    document.getElementById('ringFrac').textContent = `${doneCount}/${total}`;
+    const circumference = 238.76;
+    const pct = total>0 ? doneCount/total : 0;
+    document.getElementById('ringFg').style.strokeDashoffset = circumference * (1-pct);
+  }
+
+  // ---- Streak ----
+  function computeStreak(){
+    let streak = 0;
+    for(let i=0;i<60;i++){
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      const wd = ORDER[(d.getDay()+6)%7];
+      const list = templates[wd] || [];
+      if(list.length === 0) break;
+      const key = todayISO(d);
+      const state = completions[key] || {};
+      const allDone = list.every((_,idx)=> !!state[idx]);
+      if(allDone) streak++;
+      else break;
+    }
+    return streak;
+  }
+
+  function renderStreakAndQuote(){
+    const streak = computeStreak();
+    document.getElementById('streakText').textContent = `${streak} dia${streak===1?'':'s'} seguido${streak===1?'':'s'}`;
+    const dayOfYear = Math.floor((now - new Date(now.getFullYear(),0,0))/86400000);
+    document.getElementById('quoteBox').textContent = QUOTES[dayOfYear % QUOTES.length];
+  }
+
+  // ---- Water ----
+  function renderWater(){
+    const key = todayISO(now);
+    const count = water[key] || 0;
+    document.getElementById('waterCount').textContent = count;
+    document.getElementById('waterLiters').textContent = (count*0.25).toFixed(2).replace('.',',') + ' L hoje';
+    const row = document.getElementById('dropsRow');
+    row.innerHTML = '';
+    for(let i=0;i<8;i++){
+      const d = document.createElement('div');
+      d.className = 'drop' + (i<count?' filled':'');
+      row.appendChild(d);
+    }
+  }
+  document.getElementById('waterPlus').onclick = ()=>{
+    const key = todayISO(now);
+    water[key] = Math.min(12, (water[key]||0)+1);
+    persist();
+    renderWater();
+  };
+  document.getElementById('waterMinus').onclick = ()=>{
+    const key = todayISO(now);
+    water[key] = Math.max(0, (water[key]||0)-1);
+    persist();
+    renderWater();
+  };
+
+  // ---- Running ----
+  function renderRuns(){
+    const listEl = document.getElementById('runList');
+    listEl.innerHTML = '';
+    const sorted = [...runs].sort((a,b)=> new Date(b.date) - new Date(a.date));
+    if(sorted.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'empty-hint';
+      empty.textContent = 'Nenhuma corrida registrada ainda.';
+      listEl.appendChild(empty);
+    }
+    sorted.slice(0,10).forEach(r=>{
+      const item = document.createElement('div');
+      item.className = 'run-item';
+      const d = new Date(r.date);
+      const dateStr = d.toLocaleDateString('pt-BR', {day:'2-digit', month:'short'});
+      item.innerHTML = `
+        <div class="run-dot"></div>
+        <div class="run-info"><b>${r.km} km</b> · ${r.pace || '—'} /km<br><span class="run-date">${dateStr}</span></div>
+        <div class="run-del">×</div>
+      `;
+      item.querySelector('.run-del').onclick = ()=>{
+        runs = runs.filter(x=>x.id !== r.id);
+        persist();
+        renderRuns();
+      };
+      listEl.appendChild(item);
+    });
+
+    // week summary
+    const weekAgo = new Date(now); weekAgo.setDate(weekAgo.getDate()-7);
+    const weekRuns = runs.filter(r=> new Date(r.date) >= weekAgo);
+    const totalKm = weekRuns.reduce((a,r)=> a + parseFloat(r.km||0), 0);
+    document.getElementById('weekKm').textContent = totalKm.toFixed(1);
+    document.getElementById('weekRuns').textContent = weekRuns.length;
+    let best = null;
+    weekRuns.forEach(r=>{
+      if(!r.pace) return;
+      const parts = r.pace.split(':').map(Number);
+      if(parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return;
+      const secs = parts[0]*60+parts[1];
+      if(best === null || secs < best) best = secs;
+    });
+    document.getElementById('bestPace').textContent = best === null ? '—' : `${Math.floor(best/60)}:${String(best%60).padStart(2,'0')}`;
+  }
+
+  document.getElementById('runAdd').onclick = ()=>{
+    const km = document.getElementById('runKm').value;
+    const pace = document.getElementById('runPace').value.trim();
+    if(!km || parseFloat(km) <= 0) return;
+    runs.push({ id: Date.now().toString(), date: todayISO(now), km: parseFloat(km), pace });
+    persist();
+    document.getElementById('runKm').value = '';
+    document.getElementById('runPace').value = '';
+    renderRuns();
+  };
+
+  // ---- Treino ----
+  function showConfirm(message, onConfirm){
+    const overlay = document.createElement('div');
+    overlay.className = 'confirm-overlay';
+    overlay.innerHTML = `<div class="confirm-box"><p>${message}</p><div class="confirm-actions">
+      <button class="confirm-btn cancel">Cancelar</button>
+      <button class="confirm-btn danger">Excluir</button>
+    </div></div>`;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.remove(); });
+    overlay.querySelector('.cancel').onclick = ()=> overlay.remove();
+    overlay.querySelector('.danger').onclick = ()=>{ overlay.remove(); onConfirm(); };
+  }
+
+  function renderTrain(){
+    const todayKey = todayISO(now);
+    if(!trainLogs[todayKey]) trainLogs[todayKey] = {};
+    if(!trainLogs[todayKey][selectedWorkout]) trainLogs[todayKey][selectedWorkout] = {};
+    const list = trainTemplates[selectedWorkout] || [];
+    const log = trainLogs[todayKey][selectedWorkout];
+    const card = document.getElementById('trainCard');
+    card.innerHTML = '';
+
+    const tabs = document.createElement('div');
+    tabs.className = 'workout-tabs';
+    ['A','B','C','D'].forEach(w=>{
+      const t = document.createElement('div');
+      t.className = 'workout-tab' + (w===selectedWorkout?' active':'');
+      t.textContent = w;
+      t.onclick = ()=>{ selectedWorkout = w; saveJSON('habits_selected_workout', selectedWorkout); renderTrain(); };
+      tabs.appendChild(t);
+    });
+    card.appendChild(tabs);
+
+    if(list.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'empty-hint';
+      empty.textContent = `Ficha ${selectedWorkout} ainda vazia. Monta ela abaixo.`;
+      card.appendChild(empty);
+    }
+
+    list.forEach(ex=>{
+      const setCount = Math.max(1, parseInt(ex.sets) || 1);
+      if(!log[ex.id]) log[ex.id] = { sets: [] };
+      // keep the logged sets array in sync with the exercise's current target set count
+      while(log[ex.id].sets.length < setCount) log[ex.id].sets.push({ weight:null, done:false });
+      if(log[ex.id].sets.length > setCount) log[ex.id].sets.length = setCount;
+      const entrySets = log[ex.id].sets;
+      const doneSets = entrySets.filter(s=>s.done).length;
+      const allDone = doneSets === setCount;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'exercise-card' + (allDone ? ' done' : '');
+      wrap.innerHTML = `
+        <div class="exercise-card-head">
+          <div>
+            <div class="exercise-name">${ex.name}</div>
+            <div class="exercise-meta">meta: ${setCount} séries × ${ex.reps} reps</div>
+          </div>
+          <div class="exercise-trash">×</div>
+        </div>
+        <div class="sets-list"></div>
+        <div class="exercise-progress"><div class="exercise-progress-fill" style="width:${(doneSets/setCount*100)}%"></div></div>
+      `;
+      const setsList = wrap.querySelector('.sets-list');
+      entrySets.forEach((s, i)=>{
+        const setRow = document.createElement('div');
+        setRow.className = 'set-row';
+        setRow.innerHTML = `
+          <div class="set-label">Série ${i+1}</div>
+          <input class="set-weight" type="number" step="0.5" min="0" placeholder="kg" value="${s.weight ?? ''}">
+          <div class="set-check${s.done ? ' done' : ''}">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#1a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        `;
+        setRow.querySelector('.set-weight').onchange = (e)=>{
+          const v = parseFloat(e.target.value);
+          entrySets[i].weight = isNaN(v) ? null : v;
+          persist();
+        };
+        setRow.querySelector('.set-check').onclick = ()=>{
+          entrySets[i].done = !entrySets[i].done;
+          persist();
+          renderTrain();
+        };
+        setsList.appendChild(setRow);
+      });
+      wrap.querySelector('.exercise-trash').onclick = ()=>{
+        showConfirm(`Excluir <b>${ex.name}</b> da ficha ${selectedWorkout}? Essa ação não pode ser desfeita.`, ()=>{
+          trainTemplates[selectedWorkout] = trainTemplates[selectedWorkout].filter(x=>x.id !== ex.id);
+          persist();
+          renderTrain();
+        });
+      };
+      card.appendChild(wrap);
+    });
+
+    const addBox = document.createElement('div');
+    addBox.className = 'add-exercise';
+    addBox.innerHTML = `
+      <div class="row1">
+        <input type="text" class="name-input" id="newExName" placeholder="Exercício (ex: Supino reto)">
+        <input type="number" class="num-input" id="newExSets" placeholder="Séries" min="1">
+        <input type="number" class="num-input" id="newExReps" placeholder="Reps" min="1">
+      </div>
+      <button id="newExBtn">+ adicionar à ficha ${selectedWorkout}</button>
+    `;
+    card.appendChild(addBox);
+    document.getElementById('newExBtn').onclick = ()=>{
+      const name = document.getElementById('newExName').value.trim();
+      const sets = document.getElementById('newExSets').value || '3';
+      const reps = document.getElementById('newExReps').value || '10';
+      if(!name) return;
+      if(!trainTemplates[selectedWorkout]) trainTemplates[selectedWorkout] = [];
+      trainTemplates[selectedWorkout].push({ id: Date.now().toString(), name, sets, reps });
+      persist();
+      renderTrain();
+    };
+
+    const total = list.length;
+    const doneCount = list.filter(ex=>{
+      const entry = log[ex.id];
+      const setCount = Math.max(1, parseInt(ex.sets) || 1);
+      return entry && entry.sets.filter(s=>s.done).length === setCount;
+    }).length;
+    document.getElementById('trainStat').textContent = `${doneCount}/${total} feito`;
+  }
+
+  // ---- Perfil e Rank ----
+  const RANKS = [
+    {name:'Bronze',    min:0,    color:'#b08d57'},
+    {name:'Prata',     min:150,  color:'#c9d0da'},
+    {name:'Ouro',      min:400,  color:'#facc15'},
+    {name:'Platina',   min:800,  color:'#67e8f9'},
+    {name:'Diamante',  min:1400, color:'#a855f7'},
+    {name:'Lendário',  min:2200, color:'#f472b6'}
+  ];
+
+  function computeMonthlyXP(){
+    const ym = todayISO(now).slice(0,7);
+    let xp = 0;
+    Object.keys(completions).forEach(d=>{
+      if(!d.startsWith(ym)) return;
+      Object.values(completions[d]).forEach(done=>{ if(done) xp += 10; });
+    });
+    Object.keys(water).forEach(d=>{
+      if(!d.startsWith(ym)) return;
+      xp += (water[d]||0) * 2;
+    });
+    runs.forEach(r=>{ if(r.date && r.date.startsWith(ym)) xp += (parseFloat(r.km)||0) * 15; });
+    Object.keys(trainLogs).forEach(d=>{
+      if(!d.startsWith(ym)) return;
+      Object.values(trainLogs[d]).forEach(exMap=>{
+        Object.values(exMap).forEach(entry=>{
+          if(entry && entry.sets) entry.sets.forEach(s=>{ if(s.done) xp += 5; });
+        });
+      });
+    });
+    return Math.round(xp);
+  }
+
+  function getRank(xp){
+    let current = RANKS[0];
+    RANKS.forEach(r=>{ if(xp >= r.min) current = r; });
+    const next = RANKS[RANKS.indexOf(current)+1] || null;
+    return {current, next};
+  }
+
+  function renderProfile(){
+    const xp = computeMonthlyXP();
+    const {current, next} = getRank(xp);
+    const pct = next ? Math.min(100, ((xp-current.min)/(next.min-current.min))*100) : 100;
+    const card = document.getElementById('profileCard');
+    const initials = (profile.nickname || 'V').trim().charAt(0).toUpperCase();
+    card.innerHTML = `
+      <div class="profile-avatar" id="avatarBtn" style="${profile.photo ? `background-image:url('${profile.photo}')` : ''}">${profile.photo ? '' : initials}</div>
+      <div class="profile-info">
+        <div class="profile-name" id="nicknameDisplay">${profile.nickname || 'Definir nome'}</div>
+        <div class="profile-rank" style="color:${current.color}">${current.name} · ${xp} XP este mês</div>
+        <div class="profile-bar"><div class="profile-bar-fill" style="width:${pct}%; background:${current.color}"></div></div>
+        <div class="profile-next">${next ? `${Math.max(0,next.min-xp)} XP para ${next.name}` : 'Rank máximo alcançado'}</div>
+      </div>
+    `;
+    document.getElementById('avatarBtn').onclick = ()=> document.getElementById('avatarInput').click();
+    document.getElementById('nicknameDisplay').onclick = ()=>{
+      const val = prompt('Seu nickname:', profile.nickname || '');
+      if(val !== null){ profile.nickname = val.trim().slice(0,24); persist(); renderProfile(); }
+    };
+  }
+
+  document.getElementById('avatarInput').onchange = (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const size = 160;
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const scale = Math.max(size/img.width, size/img.height);
+        const w = img.width*scale, h = img.height*scale;
+        ctx.drawImage(img, (size-w)/2, (size-h)/2, w, h);
+        profile.photo = canvas.toDataURL('image/jpeg', 0.82);
+        persist();
+        renderProfile();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  function renderAll(){
+    renderTabs();
+    renderHeader();
+    renderProfile();
+    renderHome();
+    renderEvo();
+    renderFin();
+    renderRem();
+    renderNotes();
+    renderMissions();
+    renderStreakAndQuote();
+    renderWater();
+    renderRuns();
+    renderTrain();
+  }
+
+  // ---- Navegação, saudação e telas novas ----
+  const byId = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmtDate = d => { const [y,m,dd] = d.split('-'); return `${dd}/${m}/${y}`; };
+  const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+  function toast(msg){
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    t.onclick = ()=> t.remove(); document.body.appendChild(t); setTimeout(()=> t.remove(), 6000);
+  }
+
+  let currentView = 'home', viewsReady = false, VIEWEL = {};
+  const MENU = [
+    ['habitos','HÁBITOS','Missões, água e corrida','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'],
+    ['treino','TREINO','Fichas A, B, C e D','<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>'],
+    ['evolucao','EVOLUÇÃO','Peso e fotos','<path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/>'],
+    ['contas','FINANÇAS','Entradas e saídas','<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>'],
+    ['lembretes','LEMBRETES','Avisos com data e hora','<path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>'],
+    ['notas','NOTAS','Suas anotações','<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>']
+  ];
+  function setView(v){
+    currentView = v;
+    Object.keys(VIEWEL).forEach(k => VIEWEL[k].forEach(el => el.classList.toggle('vhide', k !== v)));
+    byId('backBar').classList.toggle('vhide', v === 'home');
+    window.scrollTo(0, 0);
+  }
+  function setupViews(){
+    if(viewsReady) return; viewsReady = true;
+    const sec = id => byId(id).closest('.section');
+    const home = byId('homeView');
+    home.appendChild(byId('profileCard')); home.appendChild(byId('userBar'));
+    VIEWEL = {
+      home:[home],
+      habitos:[byId('topDate'), byId('dayTitle'), byId('dayTabs'), document.querySelector('.hero'), sec('missionCard'), sec('dropsRow'), sec('runList')],
+      treino:[sec('trainCard')], evolucao:[byId('evoView')], contas:[byId('finView')], lembretes:[byId('remView')], notas:[byId('notesView')]
+    };
+    const grid = byId('menuGrid');
+    MENU.forEach(([key, name, sub, ic])=>{
+      const b = document.createElement('div'); b.className = 'menu-item';
+      b.innerHTML = `<div class="menu-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div><b>${name}</b><span>${sub}</span>`;
+      b.onclick = ()=> setView(key); grid.appendChild(b);
+    });
+    byId('greetName').style.cursor = 'pointer';
+    byId('greetName').onclick = ()=>{
+      const v = prompt('Como você quer ser chamado?', profile.nickname || '');
+      if(v !== null && v.trim()){ profile.nickname = v.trim().slice(0,24); persist(); renderProfile(); renderHome(); }
+    };
+    byId('backBar').onclick = ()=> setView('home');
+    setView('home');
+    setInterval(checkReminders, 20000);
+  }
+  function renderHome(){
+    const h = new Date().getHours();
+    byId('greetSmall').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ',';
+    byId('greetName').textContent = profile.nickname || 'Bem-vindo';
+  }
+
+  // ---- Evolução ----
+  function shrink(file, max){
+    return new Promise((res, rej)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.85);
+      };
+      img.onerror = rej; img.src = URL.createObjectURL(file);
+    });
+  }
+  let evoFile = null;
+  byId('evoPick').onclick = ()=> byId('evoPhoto').click();
+  byId('evoPhoto').onchange = e => { evoFile = e.target.files[0] || null; byId('evoPick').textContent = evoFile ? 'Foto anexada' : '+ Foto'; };
+  byId('evoGoal').onchange = e => { const v = parseFloat(e.target.value); extra.evo.goal = isNaN(v) ? null : v; persist(); renderEvo(); };
+  byId('evoSave').onclick = async ()=>{
+    const w = parseFloat(byId('evoW').value); if(isNaN(w)) return;
+    const btn = byId('evoSave'); btn.disabled = true; btn.textContent = 'Publicando...';
+    let path = null;
+    if(evoFile && sb && currentUserId !== 'local'){
+      try{
+        const blob = await shrink(evoFile, 1080);
+        path = `${currentUserId}/${Date.now()}.jpg`;
+        const { error } = await sb.storage.from('evolucao').upload(path, blob, { contentType:'image/jpeg' });
+        if(error) throw error;
+      }catch(err){ path = null; toast('Não consegui enviar a foto. Confere o bucket "evolucao" no Supabase.'); }
+    }
+    extra.evo.posts.push({ id:Date.now(), date:byId('evoD').value || todayISO(), weight:w, note:byId('evoNote').value.trim(), path });
+    evoFile = null; byId('evoW').value = ''; byId('evoNote').value = ''; byId('evoPhoto').value = ''; byId('evoPick').textContent = '+ Foto';
+    btn.disabled = false; btn.textContent = 'Publicar';
+    persist(); renderEvo();
+  };
+  function renderEvo(){
+    const e = extra.evo;
+    if(!byId('evoD').value) byId('evoD').value = todayISO();
+    if(document.activeElement !== byId('evoGoal')) byId('evoGoal').value = e.goal ?? '';
+    const posts = [...e.posts].sort((a,b)=> b.date.localeCompare(a.date) || b.id - a.id);
+    byId('evoStat').textContent = posts[0] ? `${posts[0].weight} kg` + (e.goal ? ` · meta ${e.goal} kg` : '') : '';
+    const feed = byId('evoFeed'); feed.innerHTML = '';
+    posts.forEach((p, i)=>{
+      const prev = posts[i+1];
+      const diff = prev ? p.weight - prev.weight : null;
+      const c = document.createElement('div'); c.className = 'card post';
+      c.innerHTML = `${p.path ? '<img alt="">' : ''}<div class="post-body">
+        <div class="post-top"><div class="post-w">${p.weight} kg</div><div class="exercise-trash">×</div></div>
+        <div class="post-meta">${fmtDate(p.date)}${diff !== null ? ` · ${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg desde o anterior` : ''}</div>
+        ${p.note ? `<div style="margin-top:8px; font-size:13.5px;">${esc(p.note)}</div>` : ''}</div>`;
+      if(p.path && sb){
+        sb.storage.from('evolucao').createSignedUrl(p.path, 3600).then(r=>{ const im = c.querySelector('img'); if(im && r.data) im.src = r.data.signedUrl; });
+      }
+      c.querySelector('.exercise-trash').onclick = ()=> showConfirm('Excluir este registro de evolução?', ()=>{
+        if(p.path && sb) sb.storage.from('evolucao').remove([p.path]);
+        e.posts = e.posts.filter(x => x.id !== p.id); persist(); renderEvo();
+      });
+      feed.appendChild(c);
+    });
+  }
+
+  // ---- Finanças ----
+  let finType = 'in';
+  byId('finType').onclick = e => {
+    const t = e.target.dataset.t; if(!t) return; finType = t;
+    [...byId('finType').children].forEach(c => c.classList.toggle('on', c.dataset.t === t));
+  };
+  byId('finAdd').onclick = ()=>{
+    const v = parseFloat(byId('finVal').value); if(isNaN(v) || v <= 0) return;
+    extra.fin.push({ id:Date.now(), date:todayISO(), type:finType, value:v, desc:byId('finDesc').value.trim() || (finType === 'in' ? 'Entrada' : 'Saída') });
+    byId('finVal').value = ''; byId('finDesc').value = ''; persist(); renderFin();
+  };
+  function renderFin(){
+    const ym = todayISO().slice(0,7);
+    const list = extra.fin.filter(f => f.date.startsWith(ym)).sort((a,b)=> b.id - a.id);
+    const sum = t => list.filter(f => f.type === t).reduce((a,f)=> a + f.value, 0);
+    byId('finIn').textContent = brl(sum('in')); byId('finOut').textContent = brl(sum('out')); byId('finBal').textContent = brl(sum('in') - sum('out'));
+    byId('finMonth').textContent = new Date().toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+    const box = byId('finList'); box.innerHTML = list.length ? '' : '<div class="empty-hint">Nenhuma movimentação neste mês.</div>';
+    list.forEach(f=>{
+      const r = document.createElement('div'); r.className = 'item-row';
+      r.innerHTML = `<div class="item-main">${esc(f.desc)}<div class="item-sub">${fmtDate(f.date)}</div></div>
+        <div class="${f.type}" style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13.5px;">${f.type === 'in' ? '+' : '−'}${brl(f.value)}</div><div class="exercise-trash">×</div>`;
+      r.querySelector('.exercise-trash').onclick = ()=> showConfirm(`Excluir <b>${esc(f.desc)}</b>?`, ()=>{ extra.fin = extra.fin.filter(x => x.id !== f.id); persist(); renderFin(); });
+      box.appendChild(r);
+    });
+  }
+
+  // ---- Lembretes ----
+  byId('remAdd').onclick = ()=>{
+    const t = byId('remText').value.trim(), at = byId('remAt').value; if(!t || !at) return;
+    extra.rem.push({ id:Date.now(), text:t, at, fired:false });
+    byId('remText').value = ''; byId('remAt').value = ''; persist(); renderRem();
+  };
+  byId('remPermBtn').onclick = async ()=>{
+    if(!('Notification' in window)){ toast('Este navegador não suporta notificações.'); return; }
+    await Notification.requestPermission(); renderRem();
+  };
+  function renderRem(){
+    byId('remPerm').textContent = 'Notification' in window ? (Notification.permission === 'granted' ? 'notificações ativas' : 'notificações desligadas') : '';
+    const list = [...extra.rem].sort((a,b)=> a.at.localeCompare(b.at));
+    const box = byId('remList'); box.innerHTML = list.length ? '' : '<div class="empty-hint">Nenhum lembrete.</div>';
+    list.forEach(r=>{
+      const [d, tm] = r.at.split('T');
+      const row = document.createElement('div'); row.className = 'item-row';
+      row.innerHTML = `<div class="item-main" style="${r.fired ? 'color:var(--text-dimmer);' : ''}">${esc(r.text)}<div class="item-sub">${fmtDate(d)} · ${tm}${r.fired ? ' · avisado' : ''}</div></div><div class="exercise-trash">×</div>`;
+      row.querySelector('.exercise-trash').onclick = ()=> showConfirm(`Excluir o lembrete <b>${esc(r.text)}</b>?`, ()=>{ extra.rem = extra.rem.filter(x => x.id !== r.id); persist(); renderRem(); });
+      box.appendChild(row);
+    });
+  }
+  function checkReminders(){
+    let changed = false;
+    extra.rem.forEach(r=>{
+      if(!r.fired && new Date(r.at) <= new Date()){
+        r.fired = true; changed = true; toast('Lembrete: ' + r.text);
+        try{ if(Notification.permission === 'granted') new Notification('Lembrete', { body:r.text }); }catch(e){}
+      }
+    });
+    if(changed){ persist(); renderRem(); }
+  }
+
+  // ---- Notas ----
+  byId('noteAdd').onclick = ()=>{
+    extra.notes.unshift({ id:Date.now(), text:'', at:todayISO() }); persist(); renderNotes();
+    const f = document.querySelector('.note-ta'); if(f) f.focus();
+  };
+  function renderNotes(){
+    const box = byId('noteList'); box.innerHTML = extra.notes.length ? '' : '<div class="card"><div class="empty-hint">Nenhuma nota ainda.</div></div>';
+    extra.notes.forEach(n=>{
+      const c = document.createElement('div'); c.className = 'card'; c.style.marginBottom = '10px';
+      c.innerHTML = `<textarea class="note-ta" placeholder="Escreva aqui..."></textarea>
+        <div class="item-row" style="border-top:1px solid var(--border); border-bottom:none; padding:8px 16px;"><div class="item-sub" style="flex:1;">${fmtDate(n.at)}</div><div class="exercise-trash">×</div></div>`;
+      const ta = c.querySelector('textarea'); ta.value = n.text;
+      ta.onchange = ()=>{ n.text = ta.value; persist(); };
+      c.querySelector('.exercise-trash').onclick = ()=> showConfirm('Excluir esta nota?', ()=>{ extra.notes = extra.notes.filter(x => x.id !== n.id); persist(); renderNotes(); });
+      box.appendChild(c);
+    });
+  }
+
+  function startApp(){
+    setupViews();
+    renderAll(); // render local cache instantly so the UI never feels blank
+
+    // then reconcile with the cloud copy, if reachable
+    (async ()=>{
+      const cloud = await pullFromCloud();
+      if(cloud){
+        templates = cloud.templates || DEFAULT_TEMPLATES;
+        completions = cloud.completions || {};
+        water = cloud.water || {};
+        runs = cloud.runs || [];
+        trainTemplates = cloud.trainTemplates || {A:[],B:[],C:[],D:[]};
+        trainLogs = cloud.trainLogs || {};
+        profile = cloud.profile || {nickname:'', photo:null};
+        extra = normExtra(cloud.extra);
+        saveAllLocal();
+        renderAll();
+        checkReminders();
+      }else{
+        // no cloud row reachable yet (offline, or first run) — push whatever we have locally
+        pushToCloud();
+      }
+    })();
+  }
+
+  initAuth();
+})();
+</script>
+</body>
+</html>
