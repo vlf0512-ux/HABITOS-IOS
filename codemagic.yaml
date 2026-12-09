@@ -1,35 +1,42 @@
-
 workflows:
   habitos-ios:
-    name: HABITOS iOS
+    name: HABITOS iOS - IPA gratuito
     max_build_duration: 60
     instance_type: mac_mini_m2
-
     environment:
       node: 22
       xcode: latest
       cocoapods: default
-
     scripts:
       - name: Instalar dependências
         script: npm ci
-
-      - name: Gerar arquivos web
-        script: npm run build
-
-      - name: Sincronizar Capacitor
-        script: npx cap sync ios
-
-      - name: Compilar iOS sem assinatura
+      - name: Atualizar site original
         script: |
-          xcodebuild \
-            -workspace ios/App/App.xcworkspace \
-            -scheme App \
-            -configuration Debug \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
+          git clone --depth 1 --branch main https://github.com/vlf0512-ux/HABITOS.git "$CM_BUILD_DIR/site-original"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const previous = fs.readFileSync('www/index.html', 'utf8');
+          let html = fs.readFileSync('site-original/index.html', 'utf8');
+          const pattern = /function oauthSignIn\(provider\)\{[\s\S]*?\n  \}/;
+          const native = previous.match(pattern);
+          if (!native || !pattern.test(html)) throw new Error('Revisar integração OAuth após alteração do site');
+          html = html.replace(pattern, () => native[0]).replace(/(: null;)(\s+let currentUserId = null;)/, '$1\n  window.habitosSupabase = sb;$2').replace('</head>', '  <script type="module" src="/src/main.js"></script>\n</head>');
+          if (!html.includes('window.habitosSupabase = sb;') || !html.includes('/src/main.js')) throw new Error('Falha na adaptação iOS');
+          fs.writeFileSync('www/index.html', html);
+          for (const name of ['manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png','favicon-32.png']) {
+            if (fs.existsSync('site-original/'+name)) fs.copyFileSync('site-original/'+name,'www/'+name);
+          }
+          JS
+      - name: Preparar Capacitor
+        script: npm run ios:prepare
+      - name: Compilar para iPhone físico sem assinatura
+        script: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$CM_BUILD_DIR/ios-build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Empacotar IPA
+        script: |
+          mkdir -p "$CM_BUILD_DIR/output/Payload"
+          cp -R "$CM_BUILD_DIR/ios-build/Build/Products/Release-iphoneos/App.app" "$CM_BUILD_DIR/output/Payload/"
+          cd "$CM_BUILD_DIR/output"
+          zip -qry HABITOS.ipa Payload
     artifacts:
-      - ios/App/build/**/*.app
+      - output/HABITOS.ipa
