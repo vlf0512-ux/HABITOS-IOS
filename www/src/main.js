@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
+import { LocalNotifications } from '@capacitor/local-notifications';
 import { Browser } from '@capacitor/browser';
 
 window.HABITOS_NATIVE = Capacitor.isNativePlatform();
@@ -49,5 +50,22 @@ async function finishOAuth(url) {
 
 if (Capacitor.isNativePlatform()) {
   App.addListener('appUrlOpen', ({ url }) => finishOAuth(url));
-  App.getLaunchUrl().then(({ url }) => finishOAuth(url));
+  App.getLaunchUrl().then(result => finishOAuth(result?.url));
 }
+
+let queue = Promise.resolve();
+window.habitosNotifications = {
+  permission: async () => (await LocalNotifications.checkPermissions()).display,
+  request: async () => (await LocalNotifications.requestPermissions()).display,
+  replace: (items) => {
+    queue = queue.catch(()=>{}).then(async()=>{
+      if((await LocalNotifications.checkPermissions()).display !== 'granted') return;
+      const pending = await LocalNotifications.getPending();
+      const owned = pending.notifications.filter(n=>n.id>=100000 && n.id<200000);
+      if(owned.length) await LocalNotifications.cancel({notifications:owned.map(n=>({id:n.id}))});
+      if(items.length) await LocalNotifications.schedule({notifications:items.slice(0,60).map((n,i)=>({id:100000+i,title:n.title,body:n.body,schedule:n.on?{on:n.on,repeats:true}:{at:new Date(n.at)}}))});
+    });
+    return queue;
+  }
+};
+window.dispatchEvent(new Event('habitos-native-ready'));
