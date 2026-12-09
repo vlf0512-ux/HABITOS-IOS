@@ -29,6 +29,12 @@ workflows:
           JS
       - name: Preparar Capacitor
         script: npm run ios:prepare
+      - name: Aplicar ícone original do HABITOS
+        script: |
+          ICON="$CM_BUILD_DIR/site-original/icon-512.png"
+          if [ ! -f "$ICON" ]; then ICON="$CM_BUILD_DIR/site-original/apple-touch-icon.png"; fi
+          test -f "$ICON"
+          sips -s format png -z 1024 1024 "$ICON" --out "$CM_BUILD_DIR/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
       - name: Compilar para iPhone físico sem assinatura
         script: |
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$CM_BUILD_DIR/ios-build" IPHONEOS_DEPLOYMENT_TARGET=15.0 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
