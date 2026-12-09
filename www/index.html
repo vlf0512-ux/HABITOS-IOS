@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<meta name="theme-color" content="#0d0f14">
+<meta name="theme-color" content="#09090b">
 <style>
   :root{
     --bg:#0d0f14;
@@ -90,8 +90,8 @@
     transition:all .2s ease;
   }
   .day-tab.active{
-    background:linear-gradient(135deg, var(--fire), #c084fc);
-    color:#1a0f2e;
+    background:var(--fire);
+    color:#fff;
     border-color:transparent;
     font-weight:700;
   }
@@ -178,7 +178,7 @@
     cursor:pointer;
   }
   .checkbox svg{width:13px; height:13px; opacity:0; transform:scale(.5); transition:all .2s ease;}
-  .mission.done .checkbox{background:linear-gradient(135deg, var(--fire), #c084fc); border-color:transparent;}
+  .mission.done .checkbox{background:var(--fire); border-color:transparent;}
   .mission.done .checkbox svg{opacity:1; transform:scale(1);}
   .mission-text{flex:1; font-size:14.5px; font-weight:500; cursor:pointer; transition:color .2s ease;}
   .mission.done .mission-text{color:var(--text-dimmer); text-decoration:line-through;}
@@ -217,7 +217,7 @@
     background:var(--surface-2); border:1px solid var(--border);
     transition:all .25s cubic-bezier(.4,0,.2,1);
   }
-  .drop.filled{background:linear-gradient(180deg, var(--water), #4c1d95); border-color:transparent;}
+  .drop.filled{background:var(--water); border-color:transparent;}
   .water-btns{display:flex; gap:10px;}
   .wbtn{
     flex:1; padding:13px; border-radius:var(--radius-sm); border:none;
@@ -225,7 +225,7 @@
     transition:transform .1s ease;
   }
   .wbtn:active{transform:scale(.96);}
-  .wbtn.plus{background:linear-gradient(135deg, var(--water), #4c1d95); color:#f5f0ff;}
+  .wbtn.plus{background:var(--water); color:#f5f0ff;}
   .wbtn.minus{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border); flex:0 0 56px;}
 
   /* ---------- Running ---------- */
@@ -238,7 +238,7 @@
   .run-form input:focus{outline:none; border-color:var(--fire);}
   .run-form input::placeholder{color:var(--text-dimmer); font-family:'Inter',sans-serif;}
   .run-form button{
-    flex:0 0 auto; background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    flex:0 0 auto; background:var(--fire); color:#fff;
     border:none; border-radius:var(--radius-sm); padding:0 16px; font-weight:700; font-size:14px; cursor:pointer;
   }
   .run-summary{
@@ -286,10 +286,10 @@
     transition:all .2s cubic-bezier(.4,0,.2,1);
   }
   .set-check svg{width:12px; height:12px; opacity:0; transform:scale(.5); transition:all .2s ease;}
-  .set-check.done{background:linear-gradient(135deg, var(--fire), #c084fc); border-color:transparent;}
+  .set-check.done{background:var(--fire); border-color:transparent;}
   .set-check.done svg{opacity:1; transform:scale(1);}
   .exercise-progress{height:4px; border-radius:2px; background:var(--surface); overflow:hidden; margin-top:10px;}
-  .exercise-progress-fill{height:100%; background:linear-gradient(90deg, var(--fire), #c084fc); transition:width .3s ease;}
+  .exercise-progress-fill{height:100%; background:var(--fire); transition:width .3s ease;}
 
   .confirm-overlay{
     position:fixed; inset:0; background:rgba(6,5,10,0.7); backdrop-filter:blur(2px);
@@ -313,7 +313,7 @@
   .add-exercise .name-input{flex:1;}
   .add-exercise .num-input{width:56px; font-family:'JetBrains Mono', monospace; text-align:center;}
   .add-exercise button{
-    background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    background:var(--fire); color:#fff;
     border:none; border-radius:var(--radius-sm); padding:10px; font-weight:700; font-size:13.5px; cursor:pointer;
   }
   .workout-tabs{display:flex; gap:8px; padding:14px 16px 2px;}
@@ -325,8 +325,8 @@
     cursor:pointer; transition:all .2s ease;
   }
   .workout-tab.active{
-    background:linear-gradient(135deg, var(--fire), #c084fc);
-    color:#1f0a33; border-color:transparent;
+    background:var(--fire);
+    color:#fff; border-color:transparent;
   }
 
   @media (min-width:480px){
@@ -354,7 +354,7 @@
   }
   .auth-box input:focus{outline:none; border-color:var(--fire);}
   .auth-box button{
-    width:100%; background:linear-gradient(135deg, var(--fire), #c084fc); color:#1f0a33;
+    width:100%; background:var(--fire); color:#fff;
     border:none; border-radius:var(--radius-sm); padding:13px; font-weight:700; font-size:14.5px; cursor:pointer;
   }
   .auth-box button:disabled{opacity:.6;}
@@ -415,7 +415,7 @@
   .back-bar{display:inline-flex; align-items:center; gap:4px; color:var(--fire); font-family:'JetBrains Mono',monospace; font-size:12px; cursor:pointer; margin-bottom:10px; padding:4px 0;}
   .fld{width:100%; min-width:0; background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-sm); padding:11px 12px; font-size:14px; font-family:'Inter',sans-serif;}
   .fld:focus{outline:none; border-color:var(--fire);}
-  .btn-main{width:100%; background:linear-gradient(135deg,var(--fire),#c084fc); color:#1f0a33; border:none; border-radius:var(--radius-sm); padding:12px; font-weight:700; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .btn-main{width:100%; background:var(--fire); color:#fff; border:none; border-radius:var(--radius-sm); padding:12px; font-weight:700; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif;}
   .btn-main:disabled{opacity:.6;}
   .btn-ghost{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border);}
   .form-col{padding:14px; display:flex; flex-direction:column; gap:8px;}
@@ -442,6 +442,92 @@
   .note-ta:focus{outline:none;}
   .toast{position:fixed; left:16px; right:16px; top:calc(14px + env(safe-area-inset-top)); z-index:400; background:var(--surface); border:1px solid var(--fire); border-radius:var(--radius-md); padding:14px 16px; font-size:14px; box-shadow:0 8px 30px rgba(0,0,0,.5);}
 
+
+  /* ===== Tema v2: visual mais sóbrio e profissional ===== */
+  :root{--bg:#09090b;--bg-2:#0f0f12;--surface:#121215;--surface-2:#1a1a1f;--border:rgba(255,255,255,.07);--text:#f4f4f6;--text-dim:#a0a0ab;--text-dimmer:#62626d;--fire:#8b5cf6;--fire-soft:rgba(139,92,246,.14);--water:#a78bfa;--water-soft:rgba(167,139,250,.14);--radius-lg:18px;--radius-md:14px;--radius-sm:11px;}
+  body{background:var(--bg); -webkit-font-smoothing:antialiased; padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  .card,.hero,.profile-card,.menu-item{background:var(--surface); box-shadow:none;}
+  .day-title{font-family:'Inter',sans-serif; font-size:30px; font-weight:700; letter-spacing:-.02em; background:none; -webkit-background-clip:border-box; background-clip:border-box; color:var(--text);}
+  .home-greet{padding:30px 0 22px;}
+  .home-greet h1{font-family:'Inter',sans-serif; font-size:36px; font-weight:700; letter-spacing:-.03em; background:none; -webkit-background-clip:border-box; background-clip:border-box; color:var(--text);}
+  .menu-item b{font-family:'Inter',sans-serif; font-size:15px; font-weight:600; letter-spacing:-.01em; margin-bottom:2px;}
+  .menu-ic{border-radius:10px;}
+  .auth-title{font-family:'Inter',sans-serif; font-weight:700; background:none; -webkit-background-clip:border-box; background-clip:border-box; color:var(--text);}
+  .back-bar{display:none !important;}
+  .confirm-btn.ok{background:var(--fire); color:#fff;}
+  .today-card{display:flex; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); margin-bottom:14px;}
+  .today-card div{flex:1; text-align:center; padding:16px 6px;}
+  .today-card div+div{border-left:1px solid var(--border);}
+  .today-card span{display:block; font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700;}
+  .today-card small{font-size:10.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.06em;}
+  .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:100; display:flex; justify-content:space-around; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:rgba(12,12,15,.82); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border-top:1px solid var(--border);}
+  .tab-item{flex:1; max-width:84px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0; color:var(--text-dimmer); font-size:10.5px; font-weight:500; cursor:pointer; transition:color .2s;}
+  .tab-item svg{width:22px; height:22px; transition:transform .3s cubic-bezier(.3,1.5,.5,1), color .2s;}
+  .tab-item.on{color:var(--text);}
+  .tab-item.on svg{color:var(--fire); transform:translateY(-1px) scale(1.1);}
+  .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:16px;}
+  .page-title{font-size:30px; font-weight:700; letter-spacing:-.02em; margin:0;}
+  .page-sub{font-size:13px; color:var(--text-dim); margin-top:4px;}
+  .chip{font-size:12px; font-weight:600; color:var(--fire); background:var(--fire-soft); padding:7px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;}
+  .cal-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .cal-nav b{font-size:15px; font-weight:600;}
+  .cal-btn{width:34px; height:34px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-dim); cursor:pointer; font-size:18px;}
+  .cal-week,.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+  .cal-week i{font-style:normal; text-align:center; font-size:10.5px; color:var(--text-dimmer); padding-bottom:4px; font-weight:600;}
+  .cal-cell{aspect-ratio:1; border-radius:11px; background-color:var(--surface); border:1px solid var(--border); background-size:cover; background-position:center; position:relative; overflow:hidden; cursor:pointer; transition:transform .15s, box-shadow .2s;}
+  .cal-cell span{position:absolute; left:6px; bottom:4px; font-size:10px; font-weight:600; color:var(--text-dimmer); font-family:'JetBrains Mono',monospace;}
+  .cal-cell.has span{color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.8);}
+  .cal-cell.today{border-color:var(--fire);}
+  .cal-cell.sel{box-shadow:0 0 0 2px var(--text);}
+  .cal-cell.future{opacity:.3; pointer-events:none;}
+  .cal-cell:active{transform:scale(.93);}
+  .day-card{margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:24px; overflow:hidden;}
+  .day-photo{aspect-ratio:4/5; background-color:var(--surface-2); background-size:cover; background-position:center; position:relative; display:flex; flex-direction:column; justify-content:space-between;}
+  .day-top{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:linear-gradient(180deg,rgba(0,0,0,.55),transparent); font-size:13px; font-weight:600; text-transform:capitalize;}
+  .day-top b{font-family:'JetBrains Mono',monospace; font-size:12.5px; background:rgba(0,0,0,.5); padding:5px 10px; border-radius:999px;}
+  .day-cap{padding:34px 16px 16px; background:linear-gradient(0deg,rgba(0,0,0,.65),transparent); font-size:14px;}
+  .day-foot{display:flex; justify-content:space-between; align-items:center; padding:12px 16px;}
+  .link-del{font-size:12px; color:#f87171; cursor:pointer;}
+  .day-empty{padding:44px 20px; text-align:center;}
+  .day-empty p{color:var(--text-dim); font-size:13.5px; margin:0 0 16px;}
+  .compare{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .compare div{aspect-ratio:4/5; border-radius:16px; background-color:var(--surface-2); background-size:cover; background-position:center; position:relative; overflow:hidden;}
+  .compare small{position:absolute; left:10px; bottom:8px; font-size:11px; font-weight:600; text-shadow:0 1px 4px #000;}
+  #perfilView .profile-card{flex-direction:column; text-align:center; padding:26px 20px; gap:14px;}
+  #perfilView .profile-avatar{width:92px; height:92px; font-size:34px;}
+  #perfilView .profile-name{font-size:20px; font-weight:700;}
+  .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .stat-grid div{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 8px; text-align:center;}
+  .stat-grid span{display:block; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700;}
+  .stat-grid small{font-size:10.5px; color:var(--text-dimmer);}
+  .ladder-row{display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border); font-size:14px; color:var(--text-dimmer);}
+  .ladder-row:last-child{border-bottom:none;}
+  .ladder-row.got{color:var(--text);}
+  .ladder-row i{width:10px; height:10px; border-radius:50%; opacity:.3;}
+  .ladder-row.got i{opacity:1;}
+  .ladder-row em{margin-left:auto; font-style:normal; font-family:'JetBrains Mono',monospace; font-size:12px;}
+  .ladder-row.on{background:var(--fire-soft);}
+  .xp-rules{padding:6px 16px;}
+  .xp-rules div{padding:9px 0; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--text-dim);}
+  .xp-rules b{color:var(--fire); font-family:'JetBrains Mono',monospace; margin-right:8px;}
+  .xp-rules p{font-size:12px; color:var(--text-dimmer); margin:10px 0 6px;}
+
+  /* ===== Animações ===== */
+  @keyframes rise{from{opacity:0; transform:translateY(14px);}to{opacity:1; transform:none;}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes pop{0%{transform:scale(.6);}60%{transform:scale(1.15);}100%{transform:scale(1);}}
+  .vw{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;}
+  .menu-item{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;}
+  .menu-item:nth-child(1){animation-delay:.08s;} .menu-item:nth-child(2){animation-delay:.12s;} .menu-item:nth-child(3){animation-delay:.16s;}
+  .menu-item:nth-child(4){animation-delay:.20s;} .menu-item:nth-child(5){animation-delay:.24s;} .menu-item:nth-child(6){animation-delay:.28s;}
+  .mission.done .checkbox,.set-check.done{animation:pop .32s ease;}
+  .confirm-overlay{animation:fadeIn .18s ease;}
+  .confirm-box{animation:rise .28s cubic-bezier(.2,.8,.2,1);}
+  .toast{animation:rise .3s cubic-bezier(.2,.8,.2,1);}
+  .day-card,.compare{animation:rise .4s cubic-bezier(.2,.8,.2,1) both;}
+  .btn-main,.wbtn,.oauth-btn,.chip,.day-tab,.workout-tab{transition:transform .12s ease, opacity .2s ease, background .2s ease;}
+  .btn-main:active,.wbtn:active,.chip:active{transform:scale(.97);}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="/src/main.js"></script>
@@ -474,8 +560,8 @@
 <svg width="0" height="0">
   <defs>
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#c084fc"/>
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
 </svg>
@@ -492,6 +578,7 @@
 
   <div id="homeView">
     <div class="home-greet"><small id="greetSmall"></small><h1 id="greetName"></h1></div>
+    <div class="today-card" id="todayCard"></div>
     <div class="menu-grid" id="menuGrid"></div>
   </div>
   <div class="back-bar vhide" id="backBar">‹ Início</div>
@@ -514,7 +601,7 @@
     </div>
     <div class="hero-right">
       <div class="streak" id="streakBox">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2c1 3-2 4-2 7a4 4 0 108 0c2 2 3 5 3 7a9 9 0 11-18 0c0-4 3-6 5-10 1-2 3-3 4-4z" fill="#a855f7"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2c1 3-2 4-2 7a4 4 0 108 0c2 2 3 5 3 7a9 9 0 11-18 0c0-4 3-6 5-10 1-2 3-3 4-4z" fill="#8b5cf6"/></svg>
         <span id="streakText">0 dias seguidos</span>
       </div>
       <div class="quote" id="quoteBox">Carregando...</div>
@@ -565,18 +652,22 @@
   </div>
 
   <div class="section" id="evoView">
-    <div class="eyebrow"><span>Evolução</span><span class="stat" id="evoStat"></span></div>
-    <div class="card"><div class="form-col">
-      <div class="row2"><input class="fld" type="number" step="0.1" id="evoW" placeholder="Peso (kg)"><input class="fld" type="date" id="evoD"></div>
-      <input class="fld" type="number" step="0.1" id="evoGoal" placeholder="Meu objetivo (kg)">
-      <input class="fld" type="text" id="evoNote" placeholder="Legenda (opcional)">
-      <input type="file" id="evoPhoto" accept="image/*" style="display:none;">
-      <div class="row2"><button class="btn-main btn-ghost" id="evoPick">+ Foto</button><button class="btn-main" id="evoSave">Publicar</button></div>
-    </div></div>
-    <div id="evoFeed" style="margin-top:14px;"></div>
+    <div class="page-head">
+      <div><h2 class="page-title">Evolução</h2><div class="page-sub" id="evoSub"></div></div>
+      <span class="chip" id="evoGoalBtn">Definir meta</span>
+    </div>
+    <div class="cal-nav"><span class="cal-btn" id="calPrev">‹</span><b id="calTitle"></b><span class="cal-btn" id="calNext">›</span></div>
+    <div class="cal-week"><i>D</i><i>S</i><i>T</i><i>Q</i><i>Q</i><i>S</i><i>S</i></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div id="dayCard"></div>
+    <div id="compareBox"></div>
+    <input type="file" id="evoPhoto" accept="image/*" style="display:none;">
   </div>
 
-  <div class="section" id="finView">
+  <div class="section" id="perfilView"><div id="perfilExtra"></div></div>
+
+  
+<div class="section" id="finView">
     <div class="eyebrow"><span>Finanças</span><span class="stat" id="finMonth"></span></div>
     <div class="card">
       <div class="fin-sum"><div><span class="in" id="finIn">0</span><small>Entradas</small></div><div><span class="out" id="finOut">0</span><small>Saídas</small></div><div><span id="finBal">0</span><small>Saldo</small></div></div>
@@ -609,6 +700,7 @@
   </div>
 
 </div>
+<nav class="tabbar" id="tabBar"><div class="tab-item" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Início</span></div><div class="tab-item" data-v="habitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span>Hábitos</span></div><div class="tab-item" data-v="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><span>Treino</span></div><div class="tab-item" data-v="evolucao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.2-2h5.6L16 5"/></svg><span>Evolução</span></div><div class="tab-item" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>Perfil</span></div></nav>
 </div>
 
 <script>
@@ -635,10 +727,10 @@
   // ---- Cloud sync (Supabase) ----
   const SUPABASE_URL = 'https://jftalwbhacrjvgpwyrdz.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_QWuyac7OVi0qXQRXtKjzZQ_Kuv4zM3d';
-  const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
+  const AUTH_ENABLED = false; // login desligado por enquanto: tudo fica salvo só no aparelho
+  const sb = (AUTH_ENABLED && window.supabase && SUPABASE_URL.startsWith('http'))
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
     : null;
-  // Expose only the existing public client so the native OAuth callback can finish login.
   window.habitosSupabase = sb;
 
   let currentUserId = null;
@@ -909,7 +1001,7 @@
       row.className = 'mission' + (done?' done':'');
       row.innerHTML = `
         <div class="checkbox">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#1a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="mission-text">${text}</div>
         <div class="mission-del">×</div>
@@ -1139,7 +1231,7 @@
           <div class="set-label">Série ${i+1}</div>
           <input class="set-weight" type="number" step="0.5" min="0" placeholder="kg" value="${s.weight ?? ''}">
           <div class="set-check${s.done ? ' done' : ''}">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#1a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         `;
         setRow.querySelector('.set-weight').onchange = (e)=>{
@@ -1252,8 +1344,7 @@
     `;
     document.getElementById('avatarBtn').onclick = ()=> document.getElementById('avatarInput').click();
     document.getElementById('nicknameDisplay').onclick = ()=>{
-      const val = prompt('Seu nickname:', profile.nickname || '');
-      if(val !== null){ profile.nickname = val.trim().slice(0,24); persist(); renderProfile(); }
+      askText('Seu nome', profile.nickname || '', val => { if(val){ profile.nickname = val.slice(0,24); persist(); renderProfile(); renderHome(); } });
     };
   }
 
@@ -1286,6 +1377,7 @@
     renderProfile();
     renderHome();
     renderEvo();
+    renderPerfil();
     renderFin();
     renderRem();
     renderNotes();
@@ -1319,18 +1411,21 @@
     currentView = v;
     Object.keys(VIEWEL).forEach(k => VIEWEL[k].forEach(el => el.classList.toggle('vhide', k !== v)));
     byId('backBar').classList.toggle('vhide', v === 'home');
+    const tv = {contas:'home', lembretes:'home', notas:'home'}[v] || v;
+    document.querySelectorAll('.tab-item').forEach(t => t.classList.toggle('on', t.dataset.v === tv));
     window.scrollTo(0, 0);
   }
   function setupViews(){
     if(viewsReady) return; viewsReady = true;
     const sec = id => byId(id).closest('.section');
     const home = byId('homeView');
-    home.appendChild(byId('profileCard')); home.appendChild(byId('userBar'));
+    byId('perfilView').prepend(byId('profileCard')); home.appendChild(byId('userBar'));
     VIEWEL = {
       home:[home],
       habitos:[byId('topDate'), byId('dayTitle'), byId('dayTabs'), document.querySelector('.hero'), sec('missionCard'), sec('dropsRow'), sec('runList')],
-      treino:[sec('trainCard')], evolucao:[byId('evoView')], contas:[byId('finView')], lembretes:[byId('remView')], notas:[byId('notesView')]
+      treino:[sec('trainCard')], evolucao:[byId('evoView')], contas:[byId('finView')], lembretes:[byId('remView')], notas:[byId('notesView')], perfil:[byId('perfilView')]
     };
+    Object.values(VIEWEL).forEach(arr => arr.forEach((el, i)=>{ el.classList.add('vw'); el.style.animationDelay = (i * 45) + 'ms'; }));
     const grid = byId('menuGrid');
     MENU.forEach(([key, name, sub, ic])=>{
       const b = document.createElement('div'); b.className = 'menu-item';
@@ -1339,20 +1434,43 @@
     });
     byId('greetName').style.cursor = 'pointer';
     byId('greetName').onclick = ()=>{
-      const v = prompt('Como você quer ser chamado?', profile.nickname || '');
-      if(v !== null && v.trim()){ profile.nickname = v.trim().slice(0,24); persist(); renderProfile(); renderHome(); }
+      askText('Como você quer ser chamado?', profile.nickname || '', v => { if(v){ profile.nickname = v.slice(0,24); persist(); renderProfile(); renderHome(); } });
     };
     byId('backBar').onclick = ()=> setView('home');
     setView('home');
+    document.querySelectorAll('.tab-item').forEach(t => t.onclick = ()=> setView(t.dataset.v));
     setInterval(checkReminders, 20000);
+    if(!profile.nickname) setTimeout(()=> askText('Como você quer ser chamado?', '', v => { if(v){ profile.nickname = v.slice(0,24); persist(); renderProfile(); renderHome(); } }), 500);
   }
   function renderHome(){
     const h = new Date().getHours();
     byId('greetSmall').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ',';
     byId('greetName').textContent = profile.nickname || 'Bem-vindo';
+    const tk = todayISO(), wd = ORDER[(new Date().getDay() + 6) % 7], list = templates[wd] || [], st = completions[tk] || {};
+    byId('todayCard').innerHTML = `<div><span>${list.filter((_, i) => st[i]).length}/${list.length}</span><small>Missões</small></div><div><span>${water[tk] || 0}/8</span><small>Água</small></div><div><span>${computeStreak()}</span><small>Sequência</small></div>`;
   }
 
-  // ---- Evolução ----
+  // ---- Evolução (calendário com fotos, guardadas no aparelho) ----
+  const idb = (()=>{
+    let p;
+    const open = ()=> p || (p = new Promise((res, rej)=>{
+      const r = indexedDB.open('habitos', 1);
+      r.onupgradeneeded = ()=> r.result.createObjectStore('photos');
+      r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error);
+    }));
+    const tx = (m, f)=> open().then(db => new Promise((res, rej)=>{
+      const t = db.transaction('photos', m); const q = f(t.objectStore('photos'));
+      t.oncomplete = ()=> res(q.result); t.onerror = ()=> rej(t.error);
+    }));
+    return { get:k => tx('readonly', s => s.get(k)), set:(k,v) => tx('readwrite', s => s.put(v,k)), del:k => tx('readwrite', s => s.delete(k)) };
+  })();
+  const urlCache = {};
+  async function photoUrls(p){
+    if(urlCache[p.id]) return urlCache[p.id];
+    let r; try{ r = await idb.get(String(p.id)); }catch(err){ return null; }
+    if(!r) return null;
+    return urlCache[p.id] = { full:URL.createObjectURL(r.full), thumb:URL.createObjectURL(r.thumb || r.full) };
+  }
   function shrink(file, max){
     return new Promise((res, rej)=>{
       const img = new Image();
@@ -1365,51 +1483,133 @@
       img.onerror = rej; img.src = URL.createObjectURL(file);
     });
   }
-  let evoFile = null;
-  byId('evoPick').onclick = ()=> byId('evoPhoto').click();
-  byId('evoPhoto').onchange = e => { evoFile = e.target.files[0] || null; byId('evoPick').textContent = evoFile ? 'Foto anexada' : '+ Foto'; };
-  byId('evoGoal').onchange = e => { const v = parseFloat(e.target.value); extra.evo.goal = isNaN(v) ? null : v; persist(); renderEvo(); };
-  byId('evoSave').onclick = async ()=>{
-    const w = parseFloat(byId('evoW').value); if(isNaN(w)) return;
-    const btn = byId('evoSave'); btn.disabled = true; btn.textContent = 'Publicando...';
-    let path = null;
-    if(evoFile && sb && currentUserId !== 'local'){
-      try{
-        const blob = await shrink(evoFile, 1080);
-        path = `${currentUserId}/${Date.now()}.jpg`;
-        const { error } = await sb.storage.from('evolucao').upload(path, blob, { contentType:'image/jpeg' });
-        if(error) throw error;
-      }catch(err){ path = null; toast('Não consegui enviar a foto. Confere o bucket "evolucao" no Supabase.'); }
-    }
-    extra.evo.posts.push({ id:Date.now(), date:byId('evoD').value || todayISO(), weight:w, note:byId('evoNote').value.trim(), path });
-    evoFile = null; byId('evoW').value = ''; byId('evoNote').value = ''; byId('evoPhoto').value = ''; byId('evoPick').textContent = '+ Foto';
-    btn.disabled = false; btn.textContent = 'Publicar';
-    persist(); renderEvo();
+  function askText(title, val, cb, type){
+    const o = document.createElement('div'); o.className = 'confirm-overlay';
+    o.innerHTML = `<div class="confirm-box"><p><b>${title}</b></p><input class="fld" id="askIn" type="${type || 'text'}" step="0.1" value="${esc(val || '')}" style="margin-bottom:14px;"><div class="confirm-actions"><button class="confirm-btn cancel">Cancelar</button><button class="confirm-btn ok">Salvar</button></div></div>`;
+    document.body.appendChild(o);
+    const i = o.querySelector('#askIn'); i.focus();
+    o.querySelector('.cancel').onclick = ()=> o.remove();
+    o.querySelector('.ok').onclick = ()=>{ const v = i.value.trim(); o.remove(); cb(v); };
+    i.onkeydown = e => { if(e.key === 'Enter') o.querySelector('.ok').click(); };
+  }
+  const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  let calY = new Date().getFullYear(), calM = new Date().getMonth(), selDate = todayISO(), draft = null;
+  const postFor = d => extra.evo.posts.filter(p => p.date === d).sort((a,b)=> b.id - a.id)[0];
+  byId('calPrev').onclick = ()=>{ calM--; if(calM < 0){ calM = 11; calY--; } renderEvo(); };
+  byId('calNext').onclick = ()=>{ calM++; if(calM > 11){ calM = 0; calY++; } renderEvo(); };
+  byId('evoGoalBtn').onclick = ()=> askText('Meta de peso (kg)', extra.evo.goal ?? '', v => { const n = parseFloat(v); extra.evo.goal = isNaN(n) ? null : n; persist(); renderEvo(); }, 'number');
+  byId('evoPhoto').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+    try{
+      const [full, thumb] = await Promise.all([shrink(f, 1080), shrink(f, 260)]);
+      if(draft) URL.revokeObjectURL(draft.url);
+      draft = { date:selDate, full, thumb, url:URL.createObjectURL(full) }; renderEvo();
+    }catch(err){ toast('Não consegui ler essa foto.'); }
   };
   function renderEvo(){
-    const e = extra.evo;
-    if(!byId('evoD').value) byId('evoD').value = todayISO();
-    if(document.activeElement !== byId('evoGoal')) byId('evoGoal').value = e.goal ?? '';
-    const posts = [...e.posts].sort((a,b)=> b.date.localeCompare(a.date) || b.id - a.id);
-    byId('evoStat').textContent = posts[0] ? `${posts[0].weight} kg` + (e.goal ? ` · meta ${e.goal} kg` : '') : '';
-    const feed = byId('evoFeed'); feed.innerHTML = '';
-    posts.forEach((p, i)=>{
-      const prev = posts[i+1];
-      const diff = prev ? p.weight - prev.weight : null;
-      const c = document.createElement('div'); c.className = 'card post';
-      c.innerHTML = `${p.path ? '<img alt="">' : ''}<div class="post-body">
-        <div class="post-top"><div class="post-w">${p.weight} kg</div><div class="exercise-trash">×</div></div>
-        <div class="post-meta">${fmtDate(p.date)}${diff !== null ? ` · ${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg desde o anterior` : ''}</div>
-        ${p.note ? `<div style="margin-top:8px; font-size:13.5px;">${esc(p.note)}</div>` : ''}</div>`;
-      if(p.path && sb){
-        sb.storage.from('evolucao').createSignedUrl(p.path, 3600).then(r=>{ const im = c.querySelector('img'); if(im && r.data) im.src = r.data.signedUrl; });
-      }
-      c.querySelector('.exercise-trash').onclick = ()=> showConfirm('Excluir este registro de evolução?', ()=>{
-        if(p.path && sb) sb.storage.from('evolucao').remove([p.path]);
-        e.posts = e.posts.filter(x => x.id !== p.id); persist(); renderEvo();
+    const today = todayISO();
+    byId('calTitle').textContent = MESES[calM] + ' ' + calY;
+    const wp = extra.evo.posts.filter(p => p.weight != null).sort((a,b)=> a.date.localeCompare(b.date) || a.id - b.id);
+    const last = wp[wp.length - 1];
+    byId('evoSub').textContent = last ? `${last.weight} kg atual` : 'Uma foto por dia, a sua evolução no calendário';
+    byId('evoGoalBtn').textContent = extra.evo.goal ? `Meta ${extra.evo.goal} kg` : 'Definir meta';
+    const grid = byId('calGrid'); grid.innerHTML = '';
+    const first = new Date(calY, calM, 1).getDay(), days = new Date(calY, calM + 1, 0).getDate();
+    for(let i = 0; i < first; i++) grid.appendChild(document.createElement('div'));
+    for(let d = 1; d <= days; d++){
+      const ds = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const p = postFor(ds), c = document.createElement('div');
+      c.className = 'cal-cell' + (p && p.photo ? ' has' : '') + (ds === today ? ' today' : '') + (ds === selDate ? ' sel' : '') + (ds > today ? ' future' : '');
+      c.innerHTML = `<span>${d}</span>`;
+      if(p && p.photo) photoUrls(p).then(u => { if(u) c.style.backgroundImage = `url(${u.thumb})`; });
+      if(ds <= today) c.onclick = ()=>{ selDate = ds; renderEvo(); };
+      grid.appendChild(c);
+    }
+    renderDayCard(); renderCompare();
+  }
+  function renderDayCard(){
+    const box = byId('dayCard'); box.innerHTML = '';
+    const p = postFor(selDate);
+    const [y, m, d] = selDate.split('-').map(Number);
+    const label = new Date(y, m-1, d).toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+    const card = document.createElement('div'); card.className = 'day-card';
+    if(draft && draft.date === selDate){
+      card.innerHTML = `<div class="day-photo" style="background-image:url(${draft.url})"><div class="day-top"><span>${label}</span></div></div>
+        <div class="form-col"><div class="row2"><input class="fld" type="number" step="0.1" id="dW" placeholder="Peso (kg), opcional"><input class="fld" type="text" id="dN" placeholder="Legenda, opcional"></div>
+        <div class="row2"><button class="btn-main btn-ghost" id="dCancel">Cancelar</button><button class="btn-main" id="dPost">Postar</button></div></div>`;
+      box.appendChild(card);
+      byId('dCancel').onclick = ()=>{ URL.revokeObjectURL(draft.url); draft = null; renderEvo(); };
+      byId('dPost').onclick = async ()=>{
+        const id = Date.now(), w = parseFloat(byId('dW').value);
+        try{ await idb.set(String(id), { full:draft.full, thumb:draft.thumb }); }catch(err){ toast('Sem espaço para salvar a foto.'); return; }
+        const old = postFor(selDate);
+        if(old){ if(old.photo) idb.del(String(old.id)); delete urlCache[old.id]; extra.evo.posts = extra.evo.posts.filter(x => x.id !== old.id); }
+        extra.evo.posts.push({ id, date:selDate, weight:isNaN(w) ? (old ? old.weight : null) : w, note:byId('dN').value.trim(), photo:true });
+        URL.revokeObjectURL(draft.url); draft = null; persist(); renderEvo();
+      };
+    }else if(p && p.photo){
+      const hora = new Date(p.id).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+      card.innerHTML = `<div class="day-photo" id="dPhoto"><div class="day-top"><span>${label}</span>${p.weight != null ? `<b>${p.weight} kg</b>` : ''}</div>${p.note ? `<div class="day-cap">${esc(p.note)}</div>` : ''}</div>
+        <div class="day-foot"><span class="item-sub">Postado às ${hora}</span><span class="link-del" id="dDel">Excluir</span></div>`;
+      box.appendChild(card);
+      photoUrls(p).then(u => { if(u) byId('dPhoto').style.backgroundImage = `url(${u.full})`; });
+      byId('dDel').onclick = ()=> showConfirm('Excluir a foto deste dia?', ()=>{
+        idb.del(String(p.id)); delete urlCache[p.id]; extra.evo.posts = extra.evo.posts.filter(x => x.id !== p.id); persist(); renderEvo();
       });
-      feed.appendChild(c);
-    });
+    }else{
+      card.innerHTML = `<div class="day-empty"><p style="text-transform:capitalize;margin-bottom:4px;color:var(--text);font-weight:600;">${label}</p><p>${p && p.weight != null ? `Registro de ${p.weight} kg, sem foto.` : 'Nenhuma foto neste dia.'}</p><button class="btn-main" id="dPick">Postar foto</button></div>`;
+      box.appendChild(card);
+      byId('dPick').onclick = ()=> byId('evoPhoto').click();
+    }
+  }
+  function renderCompare(){
+    const box = byId('compareBox'); box.innerHTML = '';
+    const ym = `${calY}-${String(calM+1).padStart(2,'0')}`;
+    const ps = extra.evo.posts.filter(p => p.photo && p.date.startsWith(ym)).sort((a,b)=> a.date.localeCompare(b.date));
+    if(ps.length < 2) return;
+    const a = ps[0], b = ps[ps.length - 1];
+    const diff = (a.weight != null && b.weight != null) ? b.weight - a.weight : null;
+    box.innerHTML = `<div class="eyebrow" style="margin-top:22px;"><span>Comparativo do mês</span><span class="stat">${diff !== null ? (diff > 0 ? '+' : '') + diff.toFixed(1) + ' kg' : ''}</span></div>
+      <div class="compare"><div id="cmpA"><small>${fmtDate(a.date)}</small></div><div id="cmpB"><small>${fmtDate(b.date)}</small></div></div>`;
+    photoUrls(a).then(u => { if(u) byId('cmpA').style.backgroundImage = `url(${u.full})`; });
+    photoUrls(b).then(u => { if(u) byId('cmpB').style.backgroundImage = `url(${u.full})`; });
+  }
+
+  // ---- Perfil ----
+  function monthStats(){
+    const ym = todayISO().slice(0,7); let missions = 0, cups = 0, km = 0, sets = 0;
+    Object.keys(completions).forEach(d => { if(d.startsWith(ym)) Object.values(completions[d]).forEach(v => { if(v) missions++; }); });
+    Object.keys(water).forEach(d => { if(d.startsWith(ym)) cups += water[d] || 0; });
+    runs.forEach(r => { if(r.date && r.date.startsWith(ym)) km += parseFloat(r.km) || 0; });
+    Object.keys(trainLogs).forEach(d => { if(!d.startsWith(ym)) return; Object.values(trainLogs[d]).forEach(m => Object.values(m).forEach(e => { if(e && e.sets) e.sets.forEach(s => { if(s.done) sets++; }); })); });
+    return { missions, cups, km, sets };
+  }
+  function renderPerfil(){
+    const xp = computeMonthlyXP(), cur = getRank(xp).current, s = monthStats();
+    const ladder = RANKS.map(r => `<div class="ladder-row${r === cur ? ' on' : ''}${xp >= r.min ? ' got' : ''}"><i style="background:${r.color}"></i><span>${r.name}</span><em>${r.min} XP</em></div>`).join('');
+    const stats = [['Sequência', computeStreak() + ' d'], ['Km no mês', s.km.toFixed(1)], ['Missões', s.missions], ['Séries', s.sets], ['Copos', s.cups], ['Fotos', extra.evo.posts.filter(p => p.photo).length]];
+    byId('perfilExtra').innerHTML = `<div class="eyebrow"><span>Neste mês</span></div>
+      <div class="stat-grid">${stats.map(([k,v]) => `<div><span>${v}</span><small>${k}</small></div>`).join('')}</div>
+      <div class="eyebrow" style="margin-top:22px;"><span>Ranks</span><span class="stat">${xp} XP</span></div><div class="card">${ladder}</div>
+      <div class="eyebrow" style="margin-top:22px;"><span>Como ganhar XP</span></div>
+      <div class="card xp-rules"><div><b>+10</b>por missão concluída</div><div><b>+2</b>por copo de água</div><div><b>+15</b>por km corrido</div><div><b>+5</b>por série de treino</div><p>O XP zera no dia 1 de cada mês e o rank é recalculado.</p></div>
+      <div class="eyebrow" style="margin-top:22px;"><span>Dados</span></div>
+      <div class="card"><div class="form-col"><button class="btn-main btn-ghost" id="expBtn">Exportar backup</button><button class="btn-main btn-ghost" id="impBtn">Importar backup</button><input type="file" id="impFile" accept="application/json" style="display:none;"><div class="item-sub" style="font-family:'Inter',sans-serif;">Tudo fica salvo só neste aparelho. O backup não inclui as fotos.</div></div></div>`;
+    byId('expBtn').onclick = ()=>{
+      const data = { app:'habitos', templates, completions, water, runs, trainTemplates, trainLogs, profile, extra };
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+      a.download = 'habitos-backup-' + todayISO() + '.json'; a.click();
+    };
+    byId('impBtn').onclick = ()=> byId('impFile').click();
+    byId('impFile').onchange = async e => {
+      const f = e.target.files[0]; if(!f) return;
+      try{
+        const d = JSON.parse(await f.text()); if(d.app !== 'habitos') throw new Error('x');
+        templates = d.templates || DEFAULT_TEMPLATES; completions = d.completions || {}; water = d.water || {}; runs = d.runs || [];
+        trainTemplates = d.trainTemplates || {A:[],B:[],C:[],D:[]}; trainLogs = d.trainLogs || {}; profile = d.profile || {nickname:'', photo:null}; extra = normExtra(d.extra);
+        persist(); renderAll(); toast('Backup importado.');
+      }catch(err){ toast('Arquivo de backup inválido.'); }
+    };
   }
 
   // ---- Finanças ----
