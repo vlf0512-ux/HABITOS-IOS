@@ -9,7 +9,9 @@ workflows:
       cocoapods: default
     scripts:
       - name: Instalar dependências
-        script: npm ci
+        script: |
+          npm ci
+          npm install --no-save --package-lock=false @capacitor/local-notifications@7
       - name: Atualizar site original
         script: |
           git clone --depth 1 --branch main https://github.com/vlf0512-ux/HABITOS.git "$CM_BUILD_DIR/site-original"
