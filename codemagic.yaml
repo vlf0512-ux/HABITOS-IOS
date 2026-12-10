@@ -11,7 +11,7 @@ workflows:
       - name: Instalar dependências
         script: |
           npm ci
-          npm install --no-save --package-lock=false @capacitor/local-notifications@7
+          npm install --save-exact @capacitor/local-notifications@7
       - name: Atualizar site original
         script: |
           git clone --depth 1 --branch main https://github.com/vlf0512-ux/HABITOS.git "$CM_BUILD_DIR/site-original"
@@ -30,7 +30,10 @@ workflows:
           }
           JS
       - name: Preparar Capacitor
-        script: npm run ios:prepare
+        script: |
+          npm run ios:prepare
+          grep -q 'LocalNotificationsPlugin' ios/App/App/capacitor.config.json
+          grep -q 'CapacitorLocalNotifications' ios/App/Podfile
       - name: Aplicar ícone original do HABITOS
         script: |
           ICON="$CM_BUILD_DIR/site-original/icon-512.png"
